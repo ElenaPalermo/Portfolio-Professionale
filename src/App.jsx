@@ -1,52 +1,42 @@
 // App — корневой компонент. Позже здесь будут Navbar, секции и Footer.
-// Сейчас это ВРЕМЕННОЕ превью дизайн-системы (этап 2), чтобы увидеть
-// цвета, шрифт и градиент. Заменим его на этапе 4.
+// Сейчас это ВРЕМЕННОЕ превью UI-компонентов (этап 3). Заменим его на этапе 4.
 
-// Импорт CSS Module: styles — это объект, где ключи — имена классов из файла,
-// а значения — уникальные имена, которые сгенерировал Vite (например "_card_x7f2a").
+import { FaArrowRight, FaDownload } from 'react-icons/fa6'
+import Button from './components/ui/Button.jsx'
+import Section from './components/ui/Section.jsx'
+import SocialLinks from './components/ui/SocialLinks.jsx'
 import styles from './App.module.css'
 
-// Список цветов для образцов. Это обычный массив JS — React умеет
-// превращать массивы в разметку через .map() (подробно разберём на этапе 7).
-const swatches = [
-  'var(--color-bg)',
-  'var(--color-surface)',
-  'var(--color-accent-blue-strong)',
-  'var(--color-accent-violet-strong)',
-  'var(--color-accent-blue)',
-  'var(--color-accent-violet)',
+// ВРЕМЕННЫЕ тестовые ссылки — только для проверки компонента.
+// Настоящие ссылки появятся в src/data/profile.js на этапе 4.
+const demoLinks = [
+  { type: 'github', label: 'GitHub', url: 'https://github.com' },
+  { type: 'linkedin', label: 'LinkedIn', url: null }, // нет адреса → не отображается
+  { type: 'email', label: 'Email', url: 'mailto:test@example.com' },
 ]
 
 function App() {
   return (
-    <main className={styles.preview}>
-      <h1 className={styles.gradientText}>Hello, I&apos;m Elena.</h1>
-
-      <p className={styles.muted}>
-        Design system preview: dark theme, Inter font and blue-to-violet accent
-        gradient.
-      </p>
-
-      <div className={styles.card}>
-        <h2>Card on surface</h2>
-        <p className={styles.muted}>Hover over this card to see the glow effect.</p>
-        <p className={styles.mono}>font-family: var(--font-mono)</p>
-
-        <div className={styles.swatches}>
-          {swatches.map((color) => (
-            <div
-              key={color}
-              className={styles.swatch}
-              style={{ background: color }}
-              title={color}
-            />
-          ))}
+    <main>
+      <Section id="buttons" title="Buttons">
+        <div className={styles.row}>
+          <Button href="#social" icon={FaArrowRight}>
+            Primary link
+          </Button>
+          <Button variant="outline" icon={FaDownload}>
+            Outline button
+          </Button>
+          <Button disabled>Disabled</Button>
         </div>
-      </div>
+      </Section>
 
-      <button type="button" className={styles.sampleButton}>
-        Sample gradient button
-      </button>
+      <Section id="social" title="Social links">
+        <p className={styles.muted}>Icons only (LinkedIn has no URL, so it is hidden):</p>
+        <SocialLinks links={demoLinks} />
+
+        <p className={styles.muted}>With labels:</p>
+        <SocialLinks links={demoLinks} showLabels />
+      </Section>
     </main>
   )
 }
