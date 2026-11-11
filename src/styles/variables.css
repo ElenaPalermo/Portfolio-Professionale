@@ -1,0 +1,103 @@
+/*
+  Design tokens — единый источник всех цветов, размеров и отступов сайта.
+  Компоненты используют только эти переменные: var(--color-text), var(--space-4)...
+  Чтобы изменить внешний вид всего сайта, достаточно поправить значения здесь.
+
+  Контрастность проверена по WCAG AA (≥ 4.5:1 для обычного текста).
+*/
+
+:root {
+  /* ---------- Цвета: фон и поверхности ---------- */
+  --color-bg: #0b0d17;              /* основной фон страницы */
+  --color-surface: #141829;         /* карточки, блоки */
+  --color-surface-hover: #1b2036;   /* карточка при наведении */
+  --color-border: #262c45;          /* тонкие рамки и разделители */
+
+  /* ---------- Цвета: текст ---------- */
+  --color-text: #e6e8f0;            /* основной текст (15.8:1 на фоне) */
+  --color-text-muted: #9ca3b8;      /* второстепенный текст (7.7:1 на фоне) */
+
+  /* ---------- Акцент: сине-фиолетовая пара ---------- */
+  /* Яркие оттенки — для текста и иконок на тёмном фоне */
+  --color-accent-blue: #60a5fa;
+  --color-accent-violet: #a78bfa;
+  /* Насыщенные оттенки — для фона кнопок под белым текстом */
+  --color-accent-blue-strong: #2563eb;
+  --color-accent-violet-strong: #7c3aed;
+
+  /* Градиенты собраны из цветов выше */
+  --gradient-accent: linear-gradient(
+    135deg,
+    var(--color-accent-blue) 0%,
+    var(--color-accent-violet) 100%
+  );
+  --gradient-accent-strong: linear-gradient(
+    135deg,
+    var(--color-accent-blue-strong) 0%,
+    var(--color-accent-violet-strong) 100%
+  );
+
+  /* ---------- Цвета: состояния (для формы) ---------- */
+  --color-success: #4ade80;
+  --color-error: #f87171;
+
+  /* ---------- Шрифты ---------- */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+  /*
+    Размеры шрифта. clamp(минимум, желаемое, максимум) делает размер «резиновым»:
+    на телефоне он ближе к минимуму, на большом экране — к максимуму.
+  */
+  --text-sm: 0.875rem;                               /* 14px */
+  --text-base: 1rem;                                 /* 16px */
+  --text-lg: 1.125rem;                               /* 18px */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-base: 1.65;
+
+  /* ---------- Отступы (шкала кратна 4px) ---------- */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+
+  /* ---------- Скругления ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* ---------- Тени ---------- */
+  --shadow-card: 0 4px 24px rgb(0 0 0 / 0.35);
+  --shadow-glow: 0 0 32px rgb(124 58 237 / 0.35);   /* фиолетовое свечение при hover */
+
+  /* ---------- Анимации ---------- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  /* ---------- Раскладка ---------- */
+  --container-width: 1120px;   /* максимальная ширина контента */
+  --container-padding: var(--space-4);
+  --header-height: 4rem;       /* высота Navbar — нужна для прокрутки к якорям */
+}
+
+/* На широких экранах — больше боковых полей */
+@media (min-width: 768px) {
+  :root {
+    --container-padding: var(--space-8);
+  }
+}

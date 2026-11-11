@@ -1,0 +1,144 @@
+/*
+  Глобальные стили: сброс браузерных стилей по умолчанию и базовая типографика.
+  Здесь только то, что касается ВСЕГО сайта. Стили конкретных компонентов
+  будут в их собственных файлах *.module.css.
+*/
+
+/* ---------- Сброс ---------- */
+
+/* width/height включают padding и border — так проще считать размеры */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+/* ---------- Документ ---------- */
+
+html {
+  color-scheme: dark;            /* тёмные скроллбары и элементы форм в браузере */
+  scroll-behavior: smooth;       /* плавная прокрутка к якорям #section */
+  scroll-padding-top: var(--header-height); /* якорь не прячется под Navbar */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Типографика ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  text-wrap: balance;            /* ровные строки в заголовках */
+}
+
+p {
+  text-wrap: pretty;             /* без «висячих» слов в конце абзаца */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- Медиа ---------- */
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* ---------- Формы ---------- */
+
+/* По умолчанию кнопки и поля не наследуют шрифт страницы — исправляем */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ---------- Доступность ---------- */
+
+/*
+  Видимая рамка фокуса для навигации с клавиатуры (Tab).
+  :focus-visible срабатывает при Tab, но не при клике мышью.
+*/
+:focus-visible {
+  outline: 2px solid var(--color-accent-violet);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background-color: var(--color-accent-violet-strong);
+  color: #fff;
+}
+
+/*
+  Текст, который не виден на экране, но читается скринридерами.
+  Пример: подпись «GitHub» у кнопки-иконки.
+*/
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+  Если в настройках ОС включено «Уменьшить движение» —
+  отключаем плавную прокрутку и почти мгновенно завершаем анимации.
+*/
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

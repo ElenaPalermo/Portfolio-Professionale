@@ -1,0 +1,76 @@
+/*
+  ВРЕМЕННЫЕ стили страницы-превью дизайн-системы.
+  Будут удалены на этапе 4, когда появятся настоящие секции.
+*/
+
+.preview {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--space-16) var(--container-padding);
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* Текст с градиентом: фон-градиент «вырезается» по форме букв */
+.gradientText {
+  width: fit-content; /* фон-градиент ровно по ширине текста, а не всего контейнера */
+  font-size: var(--text-3xl);
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  max-width: 60ch; /* ~60 символов в строке — удобно читать */
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.card:hover {
+  background-color: var(--color-surface-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-4px);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.swatch {
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.sampleButton {
+  justify-self: start;
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent-strong);
+  color: #fff;
+  font-weight: var(--font-weight-medium);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-accent-blue);
+}
