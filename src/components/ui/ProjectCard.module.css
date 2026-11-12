@@ -1,0 +1,108 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* карточки в одном ряду одинаковой высоты */
+  overflow: hidden; /* картинка не вылезает за скруглённые углы */
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.card:hover {
+  border-color: rgb(167 139 250 / 0.5);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ---------- Изображение / заглушка ---------- */
+
+.media {
+  aspect-ratio: 16 / 10; /* одинаковая высота области у всех карточек */
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top; /* для скриншотов сайтов важнее верх страницы */
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(37 99 235 / 0.25), transparent 60%),
+    radial-gradient(circle at 75% 80%, rgb(124 58 237 / 0.25), transparent 60%);
+}
+
+.placeholderIcon {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  color: var(--color-accent-violet);
+  opacity: 0.7;
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
+}
+
+.card:hover .placeholderIcon {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+/* ---------- Содержимое ---------- */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* тело растягивается, кнопки прижимаются к низу */
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.title {
+  font-size: var(--text-xl);
+}
+
+.description {
+  color: var(--color-text-muted);
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.featuresTitle {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.featuresList {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-6);
+}
+
+.featuresList li::marker {
+  color: var(--color-accent-violet);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto; /* прижимаем кнопки к низу карточки */
+  padding-top: var(--space-2);
+}

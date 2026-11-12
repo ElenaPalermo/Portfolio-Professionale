@@ -7,7 +7,7 @@
 //   tb — Tabler Icons (для того, чего нет в Simple Icons)
 //   fa6 — Font Awesome 6 (нейтральные значки)
 
-import { FaArrowsRotate, FaRobot } from 'react-icons/fa6'
+import { FaArrowsRotate, FaDatabase, FaRobot } from 'react-icons/fa6'
 import {
   SiCss,
   SiDjango,
@@ -41,6 +41,7 @@ export const techIcons = {
   Django: SiDjango,
   MongoDB: SiMongodb,
   SQL: TbSql,
+  Database: FaDatabase,
   aiogram: FaRobot,
   'Telegram Bot API': SiTelegram,
   asyncio: FaArrowsRotate,
