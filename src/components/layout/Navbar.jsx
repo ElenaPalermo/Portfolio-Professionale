@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { FaBars, FaXmark } from 'react-icons/fa6'
 import { navigation, navigationLabels } from '../../data/navigation.js'
 import { profile } from '../../data/profile.js'
+import { useActiveSection } from '../../hooks/useActiveSection.js'
 import styles from './Navbar.module.css'
+
+// id секций, за которыми следит подсветка меню.
+// 'home' (Hero) тоже наблюдаем: когда пользователь наверху страницы,
+// активна 'home' и ни один пункт меню не подсвечен.
+// Массив создаётся ОДИН раз при загрузке модуля, а не при каждой отрисовке —
+// поэтому эффект внутри useActiveSection не перезапускается без нужды.
+const SECTION_IDS = ['home', ...navigation.map((item) => item.id)]
 
 /**
  * Navbar — фиксированная панель навигации сверху страницы.
@@ -20,6 +28,9 @@ function Navbar() {
   // ССЫЛКА на DOM-элемент кнопки-бургера: нужна, чтобы вернуть на неё фокус
   // после закрытия меню клавишей Escape (важно для навигации с клавиатуры).
   const toggleButtonRef = useRef(null)
+
+  // Собственный хук: id секции, которая сейчас на экране
+  const activeSectionId = useActiveSection(SECTION_IDS)
 
   function toggleMenu() {
     // Передаём функцию: React даёт ей предыдущее значение, мы возвращаем новое.
@@ -79,14 +90,24 @@ function Navbar() {
         </button>
 
         <ul id="primary-menu" className={menuClassName} role="list">
-          {navigation.map((item) => (
-            <li key={item.id}>
-              {/* После клика по пункту мобильное меню закрывается */}
-              <a href={`#${item.id}`} className={styles.link} onClick={closeMenu}>
-                {item.label}
-              </a>
-            </li>
-          ))}
+          {navigation.map((item) => {
+            const isActive = item.id === activeSectionId
+
+            return (
+              <li key={item.id}>
+                {/* После клика по пункту мобильное меню закрывается */}
+                <a
+                  href={`#${item.id}`}
+                  className={isActive ? `${styles.link} ${styles.linkActive}` : styles.link}
+                  // aria-current сообщает скринридеру, что это текущий раздел
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </a>
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </header>

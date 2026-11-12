@@ -89,6 +89,23 @@
   transform: scaleX(1);
 }
 
+/* Активный раздел: яркий текст и постоянная градиентная линия */
+.linkActive {
+  color: var(--color-text);
+}
+
+.linkActive::after {
+  transform: scaleX(1);
+}
+
+/* В мобильном меню ссылки на всю ширину — линия короткая, как под заголовками секций */
+@media (max-width: 767px) {
+  .link::after {
+    right: auto;
+    width: 1.5rem;
+  }
+}
+
 /* ---------- Мобильное меню (< 768px) ---------- */
 
 /*
