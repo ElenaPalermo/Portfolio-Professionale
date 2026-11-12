@@ -1,0 +1,41 @@
+/*
+  Адаптивная сетка без media queries:
+  auto-fill + minmax(280px, 1fr) — «столько колонок шириной от 280px,
+  сколько помещается». На телефоне 1, на планшете 2, на десктопе 3.
+  min(280px, 100%) — чтобы на очень узком экране карточка не вылезала за край.
+*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-6);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.card:hover {
+  border-color: rgb(167 139 250 / 0.5);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.cardTitle {
+  font-size: var(--text-lg);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

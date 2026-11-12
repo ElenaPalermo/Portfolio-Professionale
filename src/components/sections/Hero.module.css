@@ -18,6 +18,9 @@
   background:
     radial-gradient(40rem 30rem at 15% 20%, rgb(37 99 235 / 0.18), transparent 70%),
     radial-gradient(35rem 30rem at 85% 70%, rgb(124 58 237 / 0.16), transparent 70%);
+  /* Маска плавно «растворяет» свечение к низу секции — без резкой границы */
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 
 /* Section оборачивает содержимое в .container; растягиваем его на всю ширину */

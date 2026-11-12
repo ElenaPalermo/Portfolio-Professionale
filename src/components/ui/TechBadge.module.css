@@ -1,0 +1,27 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  transition:
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.badge:hover {
+  border-color: var(--color-accent-violet);
+}
+
+/* Иконки одного цвета — единый стиль вместо пёстрых цветов брендов */
+.icon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: var(--color-accent-blue);
+}
