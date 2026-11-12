@@ -1,0 +1,96 @@
+import { useEffect, useRef, useState } from 'react'
+import { FaBars, FaXmark } from 'react-icons/fa6'
+import { navigation, navigationLabels } from '../../data/navigation.js'
+import { profile } from '../../data/profile.js'
+import styles from './Navbar.module.css'
+
+/**
+ * Navbar — фиксированная панель навигации сверху страницы.
+ * На широких экранах ссылки видны всегда, на узких (< 768px) спрятаны
+ * в выпадающее меню, которое открывается кнопкой-«бургером».
+ */
+function Navbar() {
+  // СОСТОЯНИЕ: открыто ли мобильное меню.
+  // useState(false) возвращает массив из двух элементов:
+  //   isMenuOpen    — текущее значение (сначала false);
+  //   setIsMenuOpen — функция, которая меняет значение и заставляет React
+  //                   перерисовать компонент с новым значением.
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  // ССЫЛКА на DOM-элемент кнопки-бургера: нужна, чтобы вернуть на неё фокус
+  // после закрытия меню клавишей Escape (важно для навигации с клавиатуры).
+  const toggleButtonRef = useRef(null)
+
+  function toggleMenu() {
+    // Передаём функцию: React даёт ей предыдущее значение, мы возвращаем новое.
+    // Это надёжнее, чем setIsMenuOpen(!isMenuOpen), когда обновления идут подряд.
+    setIsMenuOpen((wasOpen) => !wasOpen)
+  }
+
+  function closeMenu() {
+    setIsMenuOpen(false)
+  }
+
+  // ЭФФЕКТ: пока меню открыто, слушаем нажатие Escape.
+  // useEffect запускает код ПОСЛЕ отрисовки компонента — для работы
+  // с тем, что находится вне React (здесь — события документа).
+  useEffect(() => {
+    // Меню закрыто — слушать нечего
+    if (!isMenuOpen) return
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false)
+        toggleButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+
+    // Функция очистки (cleanup): React вызовет её перед следующим запуском
+    // эффекта и при удалении компонента. Без неё обработчики копились бы.
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isMenuOpen]) // ← массив зависимостей: перезапускать эффект, когда меняется isMenuOpen
+
+  // Класс списка зависит от состояния: .menu или .menu + .menuOpen
+  const menuClassName = isMenuOpen ? `${styles.menu} ${styles.menuOpen}` : styles.menu
+
+  return (
+    <header className={styles.header}>
+      <nav className={styles.nav} aria-label={navigationLabels.main}>
+        <a href="#home" className={styles.brand} onClick={closeMenu}>
+          {profile.name}
+          <span className={styles.brandDot} aria-hidden="true">
+            .
+          </span>
+        </a>
+
+        <button
+          ref={toggleButtonRef}
+          type="button"
+          className={styles.toggle}
+          onClick={toggleMenu}
+          // aria-expanded сообщает скринридеру, открыто ли меню
+          aria-expanded={isMenuOpen}
+          aria-controls="primary-menu"
+          aria-label={isMenuOpen ? navigationLabels.closeMenu : navigationLabels.openMenu}
+        >
+          {isMenuOpen ? <FaXmark aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+        </button>
+
+        <ul id="primary-menu" className={menuClassName} role="list">
+          {navigation.map((item) => (
+            <li key={item.id}>
+              {/* После клика по пункту мобильное меню закрывается */}
+              <a href={`#${item.id}`} className={styles.link} onClick={closeMenu}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  )
+}
+
+export default Navbar

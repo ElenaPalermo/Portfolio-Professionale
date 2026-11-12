@@ -10,3 +10,11 @@ export const navigation = [
   { id: 'github', label: 'GitHub' },
   { id: 'contact', label: 'Contact' },
 ]
+
+// Подписи, которые не видны на экране, но читаются скринридерами.
+// Хранятся здесь, чтобы их можно было перевести вместе с остальным текстом.
+export const navigationLabels = {
+  main: 'Main navigation',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
+}

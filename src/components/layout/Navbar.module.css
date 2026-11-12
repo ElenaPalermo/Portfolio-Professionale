@@ -1,0 +1,146 @@
+/* Панель закреплена сверху и остаётся видимой при прокрутке */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0; /* top: 0; right: 0; left: 0 */
+  z-index: 100;
+  height: var(--header-height);
+  background-color: rgb(11 13 23 / 0.8); /* --color-bg с прозрачностью */
+  backdrop-filter: blur(12px); /* размытие контента под панелью */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+  position: relative; /* точка отсчёта для выпадающего меню */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* ---------- Логотип ---------- */
+
+.brand {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.brandDot {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Кнопка-бургер (только на мобильных) ---------- */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: 1.25rem;
+  transition: border-color var(--transition-base);
+}
+
+.toggle:hover {
+  border-color: var(--color-accent-violet);
+}
+
+/* ---------- Ссылки ---------- */
+
+.link {
+  position: relative;
+  display: block;
+  padding: var(--space-3) var(--space-2);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-base);
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+/* Градиентная линия под ссылкой, «вырастает» при наведении */
+.link::after {
+  content: '';
+  position: absolute;
+  left: var(--space-2);
+  right: var(--space-2);
+  bottom: var(--space-2);
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Мобильное меню (< 768px) ---------- */
+
+/*
+  Меню скрыто через visibility + opacity, а не display: none —
+  так появление можно анимировать. visibility: hidden также убирает
+  ссылки из порядка Tab: на невидимые пункты фокус не попадёт.
+*/
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  /* Боковой отступ меньше на padding ссылки — текст пунктов на одной линии с логотипом */
+  padding: var(--space-2) calc(var(--container-padding) - var(--space-2)) var(--space-6);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    visibility var(--transition-base);
+}
+
+.menuOpen {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Десктоп (≥ 768px) ---------- */
+
+@media (min-width: 768px) {
+  .toggle {
+    display: none;
+  }
+
+  /* Меню всегда видно и стоит в строку — независимо от состояния */
+  .menu {
+    position: static;
+    flex-direction: row;
+    gap: var(--space-4);
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
