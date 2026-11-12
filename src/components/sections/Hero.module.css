@@ -1,0 +1,112 @@
+/* Секция занимает весь первый экран, контент по центру по вертикали */
+.hero {
+  position: relative;
+  isolation: isolate; /* фоновое свечение (z-index: -1) не уходит под body */
+  display: flex;
+  align-items: center;
+  min-height: 100svh; /* svh — высота экрана с учётом панели браузера на телефоне */
+  padding-top: calc(var(--header-height) + var(--space-8));
+}
+
+/* Мягкое сине-фиолетовое свечение на фоне — единственный декоративный элемент */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 30rem at 15% 20%, rgb(37 99 235 / 0.18), transparent 70%),
+    radial-gradient(35rem 30rem at 85% 70%, rgb(124 58 237 / 0.16), transparent 70%);
+}
+
+/* Section оборачивает содержимое в .container; растягиваем его на всю ширину */
+.hero > div {
+  width: 100%;
+}
+
+/* ---------- Раскладка ---------- */
+
+.layout {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .withPhoto {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: 44rem;
+}
+
+/* ---------- Текст ---------- */
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+/* Имя — градиентом. Это inline-элемент, поэтому fit-content не нужен */
+.name {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.role {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  margin-top: calc(-1 * var(--space-3)); /* роль ближе к заголовку */
+}
+
+.description {
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  max-width: 38rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.availability svg {
+  color: var(--color-accent-violet);
+}
+
+/* ---------- Фото ---------- */
+
+.photoWrapper {
+  justify-self: center;
+  width: min(100%, 22rem);
+  padding: 4px; /* толщина градиентной рамки */
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.photo {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: cover; /* фото заполняет круг без искажений */
+  border-radius: 50%;
+  background-color: var(--color-surface);
+}

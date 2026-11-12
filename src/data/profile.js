@@ -1,0 +1,61 @@
+// ============================================================
+//  ЛИЧНЫЕ ДАННЫЕ И ТЕКСТЫ ПРОФИЛЯ
+//  Редактируйте этот файл, чтобы изменить содержимое сайта —
+//  компоненты трогать не нужно.
+//
+//  Правило: если данных пока нет — ставьте null.
+//  Элемент с null на сайте просто не появится (никаких пустых кнопок).
+// ============================================================
+
+// --- Фото ---
+// Чтобы добавить фото:
+//   1) положите файл в src/assets/images/ (например, photo.jpg, квадрат от 800×800);
+//   2) раскомментируйте строку импорта ниже;
+//   3) в объекте profile замените `photo: null` на `photo: photo`.
+// import photo from '../assets/images/photo.jpg'
+
+const email = 'elenapalermo2608@gmail.com'
+
+export const profile = {
+  name: 'Elena',
+  role: 'Junior Full Stack Developer',
+
+  photo: null,
+  photoAlt: 'Portrait of Elena, Junior Full Stack Developer',
+
+  location: 'Italy',
+  workFormat: 'Remote / Hybrid',
+
+  email,
+
+  // Путь к CV. Когда положите файл в public/cv/resume.pdf,
+  // замените null на '/cv/resume.pdf'. Потом PDF можно заменять
+  // новым файлом с тем же именем — без изменений в коде.
+  cvUrl: null,
+
+  // Адрес формы Formspree для раздела Contact.
+  // Это не секрет: он виден в коде любой страницы с формой.
+  formEndpoint: 'https://formspree.io/f/xppdzrkv',
+}
+
+// Ссылки на соцсети и контакты (используются в Hero, Contact и Footer).
+// type определяет иконку: 'github' | 'linkedin' | 'email'.
+export const socialLinks = [
+  { type: 'github', label: 'GitHub', url: 'https://github.com/ElenaPalermo' },
+  { type: 'linkedin', label: 'LinkedIn', url: null }, // ← вставьте ссылку на профиль LinkedIn
+  { type: 'email', label: 'Email', url: `mailto:${email}` },
+]
+
+// Тексты главного экрана
+export const hero = {
+  greeting: "Hello, I'm",
+  description:
+    'I build modern web applications, backend solutions and automation tools using JavaScript, React, Vue.js, Node.js and Python.',
+  // Подпись под описанием; {location} и {workFormat} берутся из profile
+  availability: `Based in ${profile.location} · Open to ${profile.workFormat}`,
+  buttons: {
+    projects: 'View My Projects',
+    cv: 'Download CV',
+    contact: 'Contact Me',
+  },
+}
