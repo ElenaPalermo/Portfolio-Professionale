@@ -37,6 +37,8 @@ export const skills = {
         'Pydantic',
         'aiogram',
         'JavaScript',
+        'Node.js',
+        'Express.js',
         'TypeScript',
         'SQL',
       ],

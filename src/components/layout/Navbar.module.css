@@ -24,6 +24,7 @@
 /* ---------- Логотип ---------- */
 
 .brand {
+  line-height: 2.75rem; /* высота области нажатия 44px */
   white-space: nowrap;
   margin-right: auto; /* всё остальное прижимается вправо */
   font-size: var(--text-xl);
@@ -38,10 +39,18 @@
   color: transparent;
 }
 
+/* На самых узких экранах имя чуть меньше, чтобы всё поместилось в строку */
+@media (max-width: 374px) {
+  .brand {
+    font-size: var(--text-base);
+  }
+}
+
 /* ---------- Кнопка-бургер (только на мобильных) ---------- */
 
 .toggle {
   order: 1; /* на телефоне бургер — самый правый */
+  flex-shrink: 0; /* не сжимается на узком экране */
   margin-left: var(--space-2);
   display: inline-flex;
   align-items: center;
@@ -121,6 +130,9 @@
 .menu {
   position: absolute;
   top: 100%;
+  /* На низком экране (телефон горизонтально) меню прокручивается */
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
   left: 0;
   right: 0;
   display: flex;
@@ -155,6 +167,8 @@
   /* Меню всегда видно и стоит в строку — независимо от состояния */
   .menu {
     margin-right: var(--space-4);
+    max-height: none;
+    overflow: visible;
     position: static;
     flex-direction: row;
     gap: var(--space-4);

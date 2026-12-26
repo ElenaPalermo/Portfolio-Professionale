@@ -12,6 +12,9 @@ export const socialLinks = en.socialLinks
 export const profile = {
   ...en.profile,
   location: 'Italia',
+  // Итальянская версия сайта отдаёт итальянское CV
+  cvUrl: '/cv/resume-it.pdf',
+  cvFileName: 'Elena_Kuznetsova_CV_IT.pdf',
   workFormat: 'Remoto / Ibrido',
   photoAlt: 'Ritratto di Elena Kuznetsova',
 }
@@ -48,14 +51,14 @@ export const about = {
   title: 'Chi sono',
   paragraphs: [
     `Sono ${profile.role} e vivo in ${profile.location}. Mi concentro su assistenti IA, agenti intelligenti, integrazione di LLM e Retrieval-Augmented Generation (RAG).`,
-    'Lavoro come web developer part-time presso EGT Informatica da novembre 2024. In precedenza ho lavorato come freelance per AC Alliance (marzo 2021 – dicembre 2023), dove ho sviluppato e mantenuto il sito aziendale.',
+    'Lavoro come sviluppatrice web part-time presso EGT Informatica da novembre 2024. In precedenza ho lavorato come freelance per AC Alliance (marzo 2021 – dicembre 2023), dove ho sviluppato e mantenuto il sito aziendale.',
     'Le mie competenze comprendono lo sviluppo backend in Python, l’integrazione di API, l’automazione dei processi e le tecnologie web full stack. Mi dedico a creare applicazioni basate sull’IA, facili da mantenere, e soluzioni di automazione per i processi aziendali.',
   ],
   highlights: [
     { label: 'Sede', value: profile.location },
     { label: 'Modalità di lavoro', value: profile.workFormat },
     { label: 'Specializzazione', value: 'Agenti IA, integrazione LLM e Full Stack' },
-    { label: 'Esperienza', value: 'Web developer, 2021–2023 e dal 2024' },
+    { label: 'Esperienza', value: 'Sviluppatrice web, 2021–2023 e dal 2024' },
   ],
 }
 
@@ -150,7 +153,7 @@ export const github = {
 
 export const resume = {
   title: 'Curriculum',
-  description: 'Scarica il mio CV in formato PDF (in inglese).',
+  description: 'Scarica il mio CV in formato PDF.',
   buttonLabel: 'Scarica il CV',
 }
 
