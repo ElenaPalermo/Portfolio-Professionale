@@ -33,3 +33,11 @@
 .school {
   color: var(--color-text-muted);
 }
+
+.item {
+  transition: border-color var(--transition-base);
+}
+
+.item:hover {
+  border-color: rgb(167 139 250 / 0.5);
+}

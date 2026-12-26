@@ -1,5 +1,5 @@
+import { useLanguage } from '../../context/languages.js'
 import { FaGithub } from 'react-icons/fa6'
-import { github } from '../../data/github.js'
 import { getExternalLinkProps } from '../../utils/links.js'
 import Button from '../ui/Button.jsx'
 import Section from '../ui/Section.jsx'
@@ -7,6 +7,7 @@ import styles from './GitHub.module.css'
 
 /** GitHub — ссылка на профиль и (когда появятся) избранные репозитории. */
 function GitHub() {
+  const { github } = useLanguage().content
   const { title, username, profileUrl, description, buttonLabel, repositories } = github
 
   return (

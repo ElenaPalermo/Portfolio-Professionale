@@ -1,7 +1,6 @@
+import { useLanguage } from '../../context/languages.js'
 import { useState } from 'react'
 import { FaPaperPlane } from 'react-icons/fa6'
-import { contact } from '../../data/contact.js'
-import { profile } from '../../data/profile.js'
 import { validateContactForm } from '../../utils/validateContactForm.js'
 import Button from './Button.jsx'
 import styles from './ContactForm.module.css'
@@ -13,6 +12,7 @@ const EMPTY_VALUES = { name: '', email: '', subject: '', message: '' }
  * в состоянии React, а input только показывает то, что лежит в state.
  */
 function ContactForm() {
+  const { contact, profile } = useLanguage().content
   const [values, setValues] = useState(EMPTY_VALUES)
   const [errors, setErrors] = useState({})
   // Одно состояние вместо нескольких флагов: 'idle' | 'sending' | 'success' | 'error'
@@ -33,7 +33,7 @@ function ContactForm() {
     event.preventDefault() // не даём браузеру перезагрузить страницу
     const form = event.currentTarget
 
-    const newErrors = validateContactForm(values, contact.errors, contact.minMessageLength)
+    const newErrors = validateContactForm(values, contact.minMessageLength)
     setErrors(newErrors)
     const firstInvalid = Object.keys(newErrors)[0]
     if (firstInvalid) {
@@ -81,7 +81,7 @@ function ContactForm() {
         {control}
         {errors[name] && (
           <p id={`contact-${name}-error`} className={styles.error}>
-            {errors[name]}
+            {contact.errors[errors[name]].replace('{min}', contact.minMessageLength)}
           </p>
         )}
       </div>

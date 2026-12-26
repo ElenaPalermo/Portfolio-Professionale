@@ -1,4 +1,4 @@
-import { about } from '../../data/about.js'
+import { useLanguage } from '../../context/languages.js'
 import Section from '../ui/Section.jsx'
 import styles from './About.module.css'
 
@@ -6,6 +6,7 @@ import styles from './About.module.css'
  * About Me — несколько абзацев о себе и карточка с короткими фактами.
  */
 function About() {
+  const { about } = useLanguage().content
   return (
     <Section id="about" title={about.title}>
       <div className={styles.layout}>

@@ -17,4 +17,5 @@ export const navigationLabels = {
   main: 'Main navigation',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
+  language: 'Language',
 }

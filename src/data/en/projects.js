@@ -13,7 +13,7 @@
 //    1) положите файл в src/assets/images/projects/ (лучше .webp или .jpg,
 //       1280×800, без личных данных на экране);
 //    2) импортируйте его вверху файла:
-//         import mevnScreenshot from '../assets/images/projects/mevn-news.webp'
+//         import mevnScreenshot from '../../assets/images/projects/mevn-news.webp'
 //    3) укажите в проекте: image: mevnScreenshot
 //       и опишите, что на картинке: imageAlt: 'Home page of MEVN News Platform...'
 //

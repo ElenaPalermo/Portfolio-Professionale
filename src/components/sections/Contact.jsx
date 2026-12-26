@@ -1,5 +1,4 @@
-import { contact } from '../../data/contact.js'
-import { profile, socialLinks } from '../../data/profile.js'
+import { useLanguage } from '../../context/languages.js'
 import { getExternalLinkProps } from '../../utils/links.js'
 import ContactForm from '../ui/ContactForm.jsx'
 import Section from '../ui/Section.jsx'
@@ -7,6 +6,7 @@ import styles from './Contact.module.css'
 
 /** Contact — прямые контакты и форма обратной связи. */
 function Contact() {
+  const { contact, profile, socialLinks } = useLanguage().content
   // Ссылки без адреса (сейчас LinkedIn) не показываем
   const links = socialLinks.filter((link) => link.url)
 

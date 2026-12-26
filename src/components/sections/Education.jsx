@@ -1,11 +1,12 @@
+import { useLanguage } from '../../context/languages.js'
 import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
-import { education, educationSection } from '../../data/education.js'
 import Button from '../ui/Button.jsx'
 import Section from '../ui/Section.jsx'
 import styles from './Education.module.css'
 
-/** Education — список дипломов из data/education.js. */
+/** Education — список дипломов из data/<язык>/education.js. */
 function Education() {
+  const { education, educationSection } = useLanguage().content
   // Если данных нет, компонент возвращает null — React ничего не отрисует
   if (education.length === 0) return null
 

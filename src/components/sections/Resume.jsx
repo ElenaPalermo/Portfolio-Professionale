@@ -1,12 +1,12 @@
+import { useLanguage } from '../../context/languages.js'
 import { FaDownload } from 'react-icons/fa6'
-import { profile } from '../../data/profile.js'
-import { resume } from '../../data/resume.js'
 import Button from '../ui/Button.jsx'
 import Section from '../ui/Section.jsx'
 import styles from './Resume.module.css'
 
 /** Resume — кнопка скачивания CV. Без файла (cvUrl: null) раздел скрыт. */
 function Resume() {
+  const { profile, resume } = useLanguage().content
   if (!profile.cvUrl) return null
 
   return (

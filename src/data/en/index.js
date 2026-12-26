@@ -1,0 +1,11 @@
+// Все английские тексты одним объектом. Ключи совпадают с data/it/index.js.
+export { about } from './about.js'
+export { contact } from './contact.js'
+export { education, educationSection } from './education.js'
+export { footer } from './footer.js'
+export { github } from './github.js'
+export { navigation, navigationLabels } from './navigation.js'
+export { hero, profile, socialLinks } from './profile.js'
+export { projects, projectsSection } from './projects.js'
+export { resume } from './resume.js'
+export { skills } from './skills.js'

@@ -1,4 +1,4 @@
-import { skills } from '../../data/skills.js'
+import { useLanguage } from '../../context/languages.js'
 import Section from '../ui/Section.jsx'
 import TechBadge from '../ui/TechBadge.jsx'
 import styles from './Skills.module.css'
@@ -10,6 +10,7 @@ import styles from './Skills.module.css'
  * внутренний — технологии внутри категории.
  */
 function Skills() {
+  const { skills } = useLanguage().content
   return (
     <Section id="skills" title={skills.title}>
       <ul className={styles.grid} role="list">

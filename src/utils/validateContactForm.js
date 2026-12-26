@@ -1,22 +1,22 @@
 // Проверка формы — обычная функция без React: получает значения полей,
-// возвращает объект с ошибками. Пустой объект означает «всё верно».
+// возвращает коды ошибок (ключи из contact.errors). Пустой объект означает «всё верно».
 
 // Простая проверка формата: что-то@что-то.что-то, без пробелов
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function validateContactForm(values, messages, minMessageLength) {
+export function validateContactForm(values, minMessageLength) {
   const errors = {}
 
   Object.entries(values).forEach(([field, value]) => {
-    if (!value.trim()) errors[field] = messages.required
+    if (!value.trim()) errors[field] = 'required'
   })
 
   if (!errors.email && !EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = messages.email
+    errors.email = 'email'
   }
 
   if (!errors.message && values.message.trim().length < minMessageLength) {
-    errors.message = messages.messageTooShort.replace('{min}', minMessageLength)
+    errors.message = 'messageTooShort'
   }
 
   return errors

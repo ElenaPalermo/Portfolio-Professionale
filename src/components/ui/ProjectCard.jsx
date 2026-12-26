@@ -14,8 +14,8 @@ import styles from './ProjectCard.module.css'
  *   - нет ни одной ссылки → нет блока кнопок вообще.
  *
  * Props:
- *   project — объект проекта из data/projects.js
- *   labels  — подписи (features, liveDemo, github) из data/projects.js
+ *   project — объект проекта из data/<язык>/projects.js
+ *   labels  — подписи (features, liveDemo, github) из data/<язык>/projects.js
  */
 function ProjectCard({ project, labels }) {
   // Деструктуризация объекта: достаём нужные поля в отдельные переменные

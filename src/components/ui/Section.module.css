@@ -29,3 +29,25 @@
   border-radius: var(--radius-full);
   background: var(--gradient-accent);
 }
+
+/* Появление при прокрутке (см. hooks/useRevealOnScroll.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

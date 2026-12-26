@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaBars, FaXmark } from 'react-icons/fa6'
-import { navigation, navigationLabels } from '../../data/navigation.js'
-import { profile } from '../../data/profile.js'
+import { useLanguage } from '../../context/languages.js'
+// id секций одинаковы во всех языках, поэтому берём их из английского файла
+import { navigation as sections } from '../../data/en/navigation.js'
 import { useActiveSection } from '../../hooks/useActiveSection.js'
+import LanguageSwitcher from '../ui/LanguageSwitcher.jsx'
 import styles from './Navbar.module.css'
 
 // id секций, за которыми следит подсветка меню.
@@ -11,14 +13,16 @@ import styles from './Navbar.module.css'
 // Массив создаётся ОДИН раз при загрузке модуля, а не при каждой отрисовке —
 // поэтому эффект внутри useActiveSection не перезапускается без нужды.
 // 'resume' нет в меню, но наблюдаем и его, чтобы там не оставался подсвеченным GitHub.
-const SECTION_IDS = ['home', ...navigation.map((item) => item.id), 'resume']
+const SECTION_IDS = ['home', ...sections.map((item) => item.id), 'resume']
 
 /**
  * Navbar — фиксированная панель навигации сверху страницы.
- * На широких экранах ссылки видны всегда, на узких (< 768px) спрятаны
+ * На широких экранах ссылки видны всегда, на узких (< 1024px) спрятаны
  * в выпадающее меню, которое открывается кнопкой-«бургером».
  */
 function Navbar() {
+  const { navigation, navigationLabels, profile } = useLanguage().content
+
   // СОСТОЯНИЕ: открыто ли мобильное меню.
   // useState(false) возвращает массив из двух элементов:
   //   isMenuOpen    — текущее значение (сначала false);
@@ -110,6 +114,8 @@ function Navbar() {
             )
           })}
         </ul>
+
+        <LanguageSwitcher />
       </nav>
     </header>
   )

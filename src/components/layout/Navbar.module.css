@@ -24,6 +24,8 @@
 /* ---------- Логотип ---------- */
 
 .brand {
+  white-space: nowrap;
+  margin-right: auto; /* всё остальное прижимается вправо */
   font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.02em;
@@ -39,6 +41,8 @@
 /* ---------- Кнопка-бургер (только на мобильных) ---------- */
 
 .toggle {
+  order: 1; /* на телефоне бургер — самый правый */
+  margin-left: var(--space-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -58,6 +62,7 @@
 /* ---------- Ссылки ---------- */
 
 .link {
+  white-space: nowrap;
   position: relative;
   display: block;
   padding: var(--space-3) var(--space-2);
@@ -99,14 +104,14 @@
 }
 
 /* В мобильном меню ссылки на всю ширину — линия короткая, как под заголовками секций */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .link::after {
     right: auto;
     width: 1.5rem;
   }
 }
 
-/* ---------- Мобильное меню (< 768px) ---------- */
+/* ---------- Мобильное меню (< 1024px) ---------- */
 
 /*
   Меню скрыто через visibility + opacity, а не display: none —
@@ -140,15 +145,16 @@
   transform: translateY(0);
 }
 
-/* ---------- Десктоп (≥ 768px) ---------- */
+/* ---------- Десктоп (≥ 1024px) ---------- */
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .toggle {
     display: none;
   }
 
   /* Меню всегда видно и стоит в строку — независимо от состояния */
   .menu {
+    margin-right: var(--space-4);
     position: static;
     flex-direction: row;
     gap: var(--space-4);

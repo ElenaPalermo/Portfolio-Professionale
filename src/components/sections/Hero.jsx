@@ -1,5 +1,5 @@
+import { useLanguage } from '../../context/languages.js'
 import { FaArrowRight, FaDownload, FaEnvelope, FaLocationDot } from 'react-icons/fa6'
-import { hero, profile, socialLinks } from '../../data/profile.js'
 import Button from '../ui/Button.jsx'
 import Section from '../ui/Section.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
@@ -7,11 +7,12 @@ import styles from './Hero.module.css'
 
 /**
  * Hero — главный экран: имя, роль, описание, основные кнопки и соцсети.
- * Не принимает props: все данные импортирует напрямую из data/profile.js.
+ * Не принимает props: тексты берёт из useLanguage().
  * (Секция используется на странице один раз, поэтому передавать данные
  * через props из App не нужно — так проще.)
  */
 function Hero() {
+  const { hero, profile, socialLinks } = useLanguage().content
   // Если фото есть — макет в две колонки, иначе — одна колонка по центру
   const layoutClass = profile.photo ? `${styles.layout} ${styles.withPhoto}` : styles.layout
 

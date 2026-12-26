@@ -12,7 +12,7 @@
 //   1) положите файл в src/assets/images/ (например, photo.jpg, квадрат от 800×800);
 //   2) раскомментируйте строку импорта ниже;
 //   3) в объекте profile замените `photo: null` на `photo: photo`.
-// import photo from '../assets/images/photo.jpg'
+// import photo from '../../assets/images/photo.jpg'
 
 const email = 'elenapalermo2608@gmail.com'
 

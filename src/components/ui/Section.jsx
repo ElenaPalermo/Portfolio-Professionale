@@ -1,3 +1,4 @@
+import { useRevealOnScroll } from '../../hooks/useRevealOnScroll.js'
 import styles from './Section.module.css'
 
 /**
@@ -24,13 +25,17 @@ function Section({ id, title, children, className = '', labelledBy }) {
   // по её заголовку («About Me, region»)
   const titleId = `${id}-title`
 
+  const [ref, isVisible] = useRevealOnScroll()
+  // Hero (без title) не анимируем: он на первом экране
+  const revealClass = title ? `${styles.reveal} ${isVisible ? styles.visible : ''}` : ''
+
   return (
     <section
       id={id}
       className={`${styles.section} ${className}`}
       aria-labelledby={title ? titleId : labelledBy}
     >
-      <div className={styles.container}>
+      <div ref={title ? ref : undefined} className={`${styles.container} ${revealClass}`}>
         {title && (
           <h2 id={titleId} className={styles.title}>
             {title}
