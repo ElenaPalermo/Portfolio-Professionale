@@ -23,7 +23,7 @@ function Hero() {
             {hero.greeting} <span className={styles.name}>{profile.name}</span>.
           </h1>
 
-          <p className={styles.role}>{profile.role}</p>
+          <p className={styles.role}>{[profile.role, ...profile.specializations].join(' · ')}</p>
           <p className={styles.description}>{hero.description}</p>
 
           <div className={styles.actions}>
@@ -33,7 +33,7 @@ function Hero() {
 
             {/* Кнопка CV появится, только когда в profile.js указан cvUrl */}
             {profile.cvUrl && (
-              <Button href={profile.cvUrl} variant="outline" icon={FaDownload} download>
+              <Button href={profile.cvUrl} variant="outline" icon={FaDownload} download={profile.cvFileName}>
                 {hero.buttons.cv}
               </Button>
             )}

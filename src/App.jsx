@@ -1,12 +1,15 @@
 import Navbar from './components/layout/Navbar.jsx'
 import About from './components/sections/About.jsx'
+import Education from './components/sections/Education.jsx'
+import GitHub from './components/sections/GitHub.jsx'
 import Hero from './components/sections/Hero.jsx'
 import Projects from './components/sections/Projects.jsx'
+import Resume from './components/sections/Resume.jsx'
 import Skills from './components/sections/Skills.jsx'
 
 // App — корневой компонент: собирает страницу из секций.
 // Порядок секций здесь = порядок на странице.
-// На следующих этапах добавятся Education, GitHub, Resume,
+// На следующих этапах добавятся
 // Contact и Footer (под <main>).
 
 function App() {
@@ -18,6 +21,9 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <Education />
+        <GitHub />
+        <Resume />
       </main>
     </>
   )

@@ -17,11 +17,13 @@
 const email = 'elenapalermo2608@gmail.com'
 
 export const profile = {
-  name: 'Elena',
+  name: 'Elena Kuznetsova',
   role: 'Junior Full Stack Developer',
+  // Направления, которые показываются рядом с ролью на главном экране
+  specializations: ['AI Automation', 'AI Agents'],
 
   photo: null,
-  photoAlt: 'Portrait of Elena, Junior Full Stack Developer',
+  photoAlt: 'Portrait of Elena Kuznetsova, Junior Full Stack Developer',
 
   location: 'Italy',
   workFormat: 'Remote / Hybrid',
@@ -31,7 +33,9 @@ export const profile = {
   // Путь к CV. Когда положите файл в public/cv/resume.pdf,
   // замените null на '/cv/resume.pdf'. Потом PDF можно заменять
   // новым файлом с тем же именем — без изменений в коде.
-  cvUrl: null,
+  cvUrl: '/cv/resume.pdf',
+  // Имя файла, под которым CV скачается у посетителя
+  cvFileName: 'Elena_Kuznetsova_CV.pdf',
 
   // Адрес формы Formspree для раздела Contact.
   // Это не секрет: он виден в коде любой страницы с формой.

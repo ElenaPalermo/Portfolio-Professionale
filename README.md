@@ -1,4 +1,4 @@
-# Elena — Developer Portfolio
+# Elena Kuznetsova — Developer Portfolio
 
 Personal one-page portfolio website of a Junior Full Stack Developer based in Italy.
 

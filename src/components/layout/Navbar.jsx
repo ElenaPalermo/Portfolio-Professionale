@@ -10,7 +10,8 @@ import styles from './Navbar.module.css'
 // активна 'home' и ни один пункт меню не подсвечен.
 // Массив создаётся ОДИН раз при загрузке модуля, а не при каждой отрисовке —
 // поэтому эффект внутри useActiveSection не перезапускается без нужды.
-const SECTION_IDS = ['home', ...navigation.map((item) => item.id)]
+// 'resume' нет в меню, но наблюдаем и его, чтобы там не оставался подсвеченным GitHub.
+const SECTION_IDS = ['home', ...navigation.map((item) => item.id), 'resume']
 
 /**
  * Navbar — фиксированная панель навигации сверху страницы.
