@@ -20,7 +20,7 @@ function Education() {
             <p className={styles.school}>
               {item.school} · {item.schoolType}
             </p>
-            <p>{item.description}</p>
+            {item.description && <p>{item.description}</p>}
             {item.certificateUrl && (
               <Button
                 href={item.certificateUrl}

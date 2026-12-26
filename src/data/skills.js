@@ -15,29 +15,51 @@ export const skills = {
 
   categories: [
     {
-      id: 'frontend',
-      title: 'Frontend Development',
-      items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Vue.js'],
+      id: 'ai',
+      title: 'AI & LLM',
+      items: [
+        'AI Assistants',
+        'AI Agents',
+        'Retrieval-Augmented Generation (RAG)',
+        'LLM Integration',
+        'Prompt Engineering',
+        'Local AI Models',
+      ],
     },
     {
       id: 'backend',
-      title: 'Backend Development',
-      items: ['Node.js', 'Express.js', 'Python', 'Django'],
+      title: 'Backend & Languages',
+      items: [
+        'Python',
+        'FastAPI',
+        'Django',
+        'SQLAlchemy',
+        'Pydantic',
+        'aiogram',
+        'JavaScript',
+        'TypeScript',
+        'SQL',
+      ],
+    },
+    {
+      id: 'frontend',
+      title: 'Frontend',
+      items: ['Vue.js', 'React', 'HTML5', 'CSS3'],
     },
     {
       id: 'databases',
       title: 'Databases',
-      items: ['MongoDB', 'SQL'],
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
     },
     {
-      id: 'telegram',
-      title: 'Telegram Bot Development',
-      items: ['Python', 'aiogram', 'Telegram Bot API', 'asyncio'],
+      id: 'devops',
+      title: 'DevOps, Cloud & Tools',
+      items: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'Google Cloud', 'Linux (WSL2)', 'Nginx'],
     },
     {
-      id: 'tools',
-      title: 'Tools & Technologies',
-      items: ['Git', 'GitHub', 'VS Code', 'REST API', 'JSON', 'npm'],
+      id: 'mobile',
+      title: 'Mobile',
+      items: ['Kotlin (Android)'],
     },
   ],
 }

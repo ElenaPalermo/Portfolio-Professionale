@@ -18,12 +18,12 @@ const email = 'elenapalermo2608@gmail.com'
 
 export const profile = {
   name: 'Elena Kuznetsova',
-  role: 'Junior Full Stack Developer',
+  role: 'Full Stack Developer',
   // Направления, которые показываются рядом с ролью на главном экране
   specializations: ['AI Automation', 'AI Agents'],
 
   photo: null,
-  photoAlt: 'Portrait of Elena Kuznetsova, Junior Full Stack Developer',
+  photoAlt: 'Portrait of Elena Kuznetsova, Full Stack Developer',
 
   location: 'Italy',
   workFormat: 'Remote / Hybrid',

@@ -33,4 +33,13 @@ export const education = [
     description: 'Professional training programme completed with a final project defence.',
     certificateUrl: null,
   },
+  {
+    id: 'itmo',
+    title: 'Bachelor’s Degree in Computer Science and Programming',
+    school: 'ITMO University',
+    schoolType: 'Faculty of Information Technologies and Programming (FITiP), Saint Petersburg',
+    period: 'Sep 2016 – Jun 2019',
+    description: null,
+    certificateUrl: null,
+  },
 ]
