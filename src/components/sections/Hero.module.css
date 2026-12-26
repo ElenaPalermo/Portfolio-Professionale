@@ -53,21 +53,122 @@
 /* ---------- Текст ---------- */
 
 .title {
-  font-size: var(--text-3xl);
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
-/* Имя — градиентом. Это inline-элемент, поэтому fit-content не нужен */
-.name {
-  background: var(--gradient-accent);
+.greeting,
+.firstName,
+.lastName {
+  display: block;
+}
+
+.greeting {
+  margin-bottom: var(--space-3);
+  color: #94a3b8;
+  font-size: 0.875rem; /* 14px */
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0.25em;
+  text-transform: lowercase;
+}
+
+.firstName,
+.lastName {
+  font-size: clamp(2.25rem, 12vw, 3rem); /* телефон: 36–48px */
+}
+
+.firstName {
+  margin-block: 0.11em; /* место для вытянутых букв сверху и снизу */
+  color: #f3f4f6;
+  /* Inter, а не Space Grotesk: у того нет начертаний тоньше 300 */
+  font-family: var(--font-sans);
+  font-weight: 200;
+}
+
+/* Высокие узкие буквы: чуть уже и на 20% выше */
+.stretch {
+  display: inline-block; /* transform не действует на обычные inline-элементы */
+  transform: scale(0.95, 1.2);
+  transform-origin: left center;
+}
+
+.lastName {
+  width: fit-content; /* градиент по ширине слова, а не всей колонки */
+  padding-right: 0.05em; /* отрицательный letter-spacing не обрезает точку */
+  font-weight: var(--font-weight-bold);
+  background: linear-gradient(90deg, #60a5fa, #818cf8, #a78bfa, #60a5fa);
+  background-size: 300% 300%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Две анимации: появление (один раз) и перелив градиента (туда и обратно) */
+  animation:
+    appear 700ms ease-out calc(var(--step) * 120ms) both,
+    shimmer 11s ease-in-out infinite;
+}
+
+@media (min-width: 768px) {
+  .firstName,
+  .lastName {
+    font-size: clamp(3.5rem, 7.5vw, 4rem); /* планшет: 56–64px */
+  }
+}
+
+@media (min-width: 1024px) {
+  .firstName,
+  .lastName {
+    font-size: clamp(4.5rem, 5.6vw, 5rem); /* desktop: 72–80px */
+  }
+}
+
+.line {
+  width: 3.75rem;
+  height: 2px;
+  margin-block: 1.125rem;
+  border-radius: 2px;
+  background: var(--gradient-accent);
+  box-shadow: 0 0 10px rgb(129 140 248 / 0.55);
+}
+
+.about {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ---------- Появление при загрузке ---------- */
+
+.reveal {
+  animation: appear 700ms ease-out calc(var(--step) * 120ms) both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .lastName {
+    animation: none; /* всё видно сразу, без задержек */
+  }
 }
 
 .role {
   font-size: var(--text-xl);
   font-weight: var(--font-weight-medium);
-  margin-top: calc(-1 * var(--space-3)); /* роль ближе к заголовку */
 }
 
 .description {

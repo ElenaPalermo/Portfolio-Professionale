@@ -1,0 +1,139 @@
+/*
+  Декоративный слой правой части Hero. position: absolute — не влияет
+  на раскладку, z-index: -1 — под текстом, но над свечением фона.
+*/
+.background {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  z-index: -1;
+  width: 44%;
+  height: min(36rem, 80%);
+  overflow: hidden;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
+  /* Края плавно растворяются в фоне */
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+
+.code {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-12);
+  padding-left: 12%;
+  color: #818cf8;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem; /* 13px */
+  opacity: 0.1;
+  filter: blur(0.5px);
+  animation: drift 28s ease-in-out infinite alternate;
+}
+
+.keyword {
+  color: var(--color-accent-violet);
+}
+
+.network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+}
+
+.links {
+  fill: none;
+  stroke: #818cf8;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Штрих нулевой длины с круглыми концами выглядит как точка; сдвигаем его по линии */
+.signal {
+  fill: none;
+  stroke: #60a5fa;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 0 200;
+  animation: travel 24s linear infinite;
+}
+
+.glow {
+  fill: #a78bfa;
+  filter: blur(6px);
+  animation: pulse 24s ease-in-out infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+/* Точка проходит линию за половину цикла и ждёт за её пределами */
+@keyframes travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+  50%,
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Планшет и небольшие ноутбуки: фон меньше и тише, часть кода скрыта */
+@media (max-width: 1279px) {
+  .code {
+    opacity: 0.06;
+  }
+
+  .code pre:last-child {
+    display: none;
+  }
+
+  .network {
+    opacity: 0.09;
+  }
+}
+
+/* Телефон: только очень слабый намёк на сеть */
+@media (max-width: 767px) {
+  .background {
+    width: 100%;
+  }
+
+  .code {
+    display: none;
+  }
+
+  .network {
+    opacity: 0.04;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code,
+  .signal,
+  .glow {
+    animation: none;
+  }
+
+  .signal {
+    display: none;
+  }
+}

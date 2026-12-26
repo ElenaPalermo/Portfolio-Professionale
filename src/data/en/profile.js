@@ -18,6 +18,9 @@ const email = 'elenapalermo2608@gmail.com'
 
 export const profile = {
   name: 'Elena Kuznetsova',
+  // Имя и фамилия отдельно — для крупного заголовка на главном экране
+  firstName: 'Elena',
+  lastName: 'Kuznetsova',
   role: 'Full Stack Developer',
   // Направления, которые показываются рядом с ролью на главном экране
   specializations: ['AI Automation', 'AI Agents'],

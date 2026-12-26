@@ -3,6 +3,7 @@ import { FaArrowRight, FaDownload, FaEnvelope, FaLocationDot } from 'react-icons
 import Button from '../ui/Button.jsx'
 import Section from '../ui/Section.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
+import TechBackground from '../ui/TechBackground.jsx'
 import styles from './Hero.module.css'
 
 /**
@@ -18,14 +19,40 @@ function Hero() {
 
   return (
     <Section id="home" className={styles.hero} labelledBy="hero-title">
+      {/* С фото правая часть занята, поэтому декорации не показываем */}
+      {!profile.photo && <TechBackground />}
+
       <div className={layoutClass}>
         <div className={styles.content}>
-          <h1 id="hero-title" className={styles.title}>
-            {hero.greeting} <span className={styles.name}>{profile.name}</span>.
-          </h1>
+          {/* Элементы с классом .reveal появляются по очереди; --step задаёт очередь */}
+          <div>
+            {/* {' '} разделяют слова для скринридеров: визуально это три строки */}
+            <h1 id="hero-title" className={styles.title}>
+              <span className={`${styles.greeting} ${styles.reveal}`} style={{ '--step': 0 }}>
+                {hero.greeting}
+              </span>{' '}
+              <span className={`${styles.firstName} ${styles.reveal}`} style={{ '--step': 1 }}>
+                {/* Растягиваем внутренний span: transform внешнего занят анимацией появления */}
+                <span className={styles.stretch}>{profile.firstName}</span>
+              </span>{' '}
+              <span className={styles.lastName} style={{ '--step': 2 }}>
+                {profile.lastName}.
+              </span>
+            </h1>
 
-          <p className={styles.role}>{[profile.role, ...profile.specializations].join(' · ')}</p>
-          <p className={styles.description}>{hero.description}</p>
+            <div
+              className={`${styles.line} ${styles.reveal}`}
+              style={{ '--step': 3 }}
+              aria-hidden="true"
+            />
+
+            <div className={`${styles.about} ${styles.reveal}`} style={{ '--step': 4 }}>
+              <p className={styles.role}>
+                {[profile.role, ...profile.specializations].join(' · ')}
+              </p>
+              <p className={styles.description}>{hero.description}</p>
+            </div>
+          </div>
 
           <div className={styles.actions}>
             <Button href="#projects" icon={FaArrowRight}>

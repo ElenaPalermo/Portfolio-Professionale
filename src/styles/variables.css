@@ -44,6 +44,8 @@
   /* ---------- Шрифты ---------- */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto,
     sans-serif;
+  /* Только для главного заголовка в Hero */
+  --font-display: 'Space Grotesk Variable', var(--font-sans);
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
 
   /*
