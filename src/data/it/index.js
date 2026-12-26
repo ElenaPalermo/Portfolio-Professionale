@@ -47,15 +47,15 @@ export const navigationLabels = {
 export const about = {
   title: 'Chi sono',
   paragraphs: [
-    `Sono una ${profile.role} e vivo in ${profile.location}. Mi concentro su assistenti IA, agenti intelligenti, integrazione di LLM e Retrieval-Augmented Generation (RAG).`,
-    'Lavoro come sviluppatrice web part-time presso EGT Informatica da novembre 2024. In precedenza ho lavorato come freelance per AC Alliance (marzo 2021 – dicembre 2023), dove ho sviluppato e mantenuto il sito aziendale.',
+    `Sono ${profile.role} e vivo in ${profile.location}. Mi concentro su assistenti IA, agenti intelligenti, integrazione di LLM e Retrieval-Augmented Generation (RAG).`,
+    'Lavoro come web developer part-time presso EGT Informatica da novembre 2024. In precedenza ho lavorato come freelance per AC Alliance (marzo 2021 – dicembre 2023), dove ho sviluppato e mantenuto il sito aziendale.',
     'Le mie competenze comprendono lo sviluppo backend in Python, l’integrazione di API, l’automazione dei processi e le tecnologie web full stack. Mi dedico a creare applicazioni basate sull’IA, facili da mantenere, e soluzioni di automazione per i processi aziendali.',
   ],
   highlights: [
     { label: 'Sede', value: profile.location },
     { label: 'Modalità di lavoro', value: profile.workFormat },
     { label: 'Specializzazione', value: 'Agenti IA, integrazione LLM e Full Stack' },
-    { label: 'Esperienza', value: 'Sviluppatrice web, 2021–2023 e dal 2024' },
+    { label: 'Esperienza', value: 'Web developer, 2021–2023 e dal 2024' },
   ],
 }
 
