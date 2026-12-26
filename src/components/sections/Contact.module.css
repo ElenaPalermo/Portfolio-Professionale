@@ -1,0 +1,38 @@
+.layout {
+  display: grid;
+  gap: var(--space-12);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+
+.info {
+  min-width: 0;
+}
+
+.intro {
+  margin-bottom: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.list dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.list dd {
+  overflow-wrap: anywhere; /* длинный email не вылезает на узком экране */
+}
+
+.list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

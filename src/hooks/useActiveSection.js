@@ -21,6 +21,8 @@ import { useEffect, useState } from 'react'
  */
 export function useActiveSection(sectionIds) {
   const [activeId, setActiveId] = useState(null)
+  // id последней секции, пока страница прокручена до самого низа, иначе null
+  const [bottomId, setBottomId] = useState(null)
 
   useEffect(() => {
     // Находим DOM-элементы секций. filter(Boolean) убирает null —
@@ -48,10 +50,27 @@ export function useActiveSection(sectionIds) {
 
     sections.forEach((section) => observer.observe(section))
 
+    // Последняя секция может не дотянуться до линии на высоком экране,
+    // поэтому внизу страницы считаем активной именно её.
+    const lastSection = sections.reduce((last, section) =>
+      section.offsetTop > last.offsetTop ? section : last,
+    )
+
+    function handleScroll() {
+      const page = document.documentElement
+      const isAtBottom = window.innerHeight + window.scrollY >= page.scrollHeight - 2
+      setBottomId(isAtBottom ? lastSection.id : null)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
     // Cleanup: прекращаем наблюдение при удалении компонента
     // или перед повторным запуском эффекта
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [sectionIds])
 
-  return activeId
+  return bottomId ?? activeId
 }
