@@ -389,7 +389,7 @@ export const assistant = {
   notice: 'Stai parlando con un’IA. Non condividere informazioni riservate.',
   privacyTitle: 'Come vengono trattati i messaggi',
   privacy:
-    'I messaggi vengono inviati a un fornitore di modelli di IA (Anthropic) per generare le risposte. Questo sito non salva la conversazione: resta in questa scheda finché non la chiudi o la cancelli. Il tuo indirizzo IP, in forma anonimizzata, viene conteggiato per breve tempo per evitare abusi.',
+    'I messaggi vengono inviati a un fornitore di modelli di IA (Anthropic) per generare le risposte. Questo sito non salva la conversazione: resta in questa scheda finché non la chiudi o la cancelli. Un hash del tuo indirizzo IP viene conteggiato per un massimo di un giorno per evitare abusi.',
   footer: 'Basato sull’IA · Realizzato da Elena Kuznetsova',
   errors: {
     unavailable:
@@ -413,4 +413,5 @@ export const assistant = {
 
 export const footer = {
   rights: 'Tutti i diritti riservati.',
+  privacy: { label: 'Informativa sulla privacy', url: '/privacy.html#it' },
 }

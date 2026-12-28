@@ -45,7 +45,7 @@ export const profile = {
 // type определяет иконку: 'github' | 'linkedin' | 'email'.
 export const socialLinks = [
   { type: 'github', label: 'GitHub', url: 'https://github.com/ElenaPalermo' },
-  { type: 'linkedin', label: 'LinkedIn', url: null }, // ← вставьте ссылку на профиль LinkedIn
+  { type: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/elena-kuznetsova-6581413aa/' },
   { type: 'email', label: 'Email', url: `mailto:${email}` },
 ]
 

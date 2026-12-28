@@ -34,7 +34,7 @@ export const assistant = {
   notice: "You are chatting with an AI. Please don't share confidential information.",
   privacyTitle: 'How your messages are handled',
   privacy:
-    "Your messages are sent to an AI model provider (Anthropic) to generate answers. This website does not store the conversation: it stays in this tab until you close or clear it. An anonymised form of your IP address is counted briefly to prevent abuse.",
+    "Your messages are sent to an AI model provider (Anthropic) to generate answers. This website does not store the conversation: it stays in this tab until you close or clear it. A hashed form of your IP address is counted for up to a day to prevent abuse.",
   footer: 'AI-powered · Built by Elena Kuznetsova',
   errors: {
     unavailable:

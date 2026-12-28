@@ -15,6 +15,9 @@ function Footer() {
         <p className={styles.copyright}>
           © {YEAR} {profile.name}. {footer.rights}
         </p>
+        <a href={footer.privacy.url} className={styles.privacy}>
+          {footer.privacy.label}
+        </a>
         <SocialLinks links={socialLinks} />
       </div>
     </footer>
