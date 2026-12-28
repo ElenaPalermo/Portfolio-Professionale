@@ -30,3 +30,6 @@ dist-ssr
 
 # Claude Code local settings
 .claude/settings.local.json
+
+CLAUDE.md
+NEXT_STEPS.md

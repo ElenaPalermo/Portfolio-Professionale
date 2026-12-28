@@ -74,4 +74,3 @@ The assistant reads the same files, so it stays in step with the site.
 4. Set a monthly spend limit in the Claude Console.
 
 Details, security and privacy notes: [docs/ELENA_AI_ASSISTANT.md](docs/ELENA_AI_ASSISTANT.md).
-The development plan is in [NEXT_STEPS.md](NEXT_STEPS.md).
