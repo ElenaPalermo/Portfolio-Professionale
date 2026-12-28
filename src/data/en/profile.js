@@ -7,12 +7,8 @@
 //  Элемент с null на сайте просто не появится (никаких пустых кнопок).
 // ============================================================
 
-// --- Фото ---
-// Чтобы добавить фото:
-//   1) положите файл в src/assets/images/ (например, photo.jpg, квадрат от 800×800);
-//   2) раскомментируйте строку импорта ниже;
-//   3) в объекте profile замените `photo: null` на `photo: photo`.
-// import photo from '../../assets/images/photo.jpg'
+// Фото подключается в data/images.js (инструкция там же)
+import { profilePhoto } from '../images.js'
 
 const email = 'elenapalermo2608@gmail.com'
 
@@ -25,7 +21,7 @@ export const profile = {
   // Направления, которые показываются рядом с ролью на главном экране
   specializations: ['AI Automation', 'AI Agents'],
 
-  photo: null,
+  photo: profilePhoto,
   photoAlt: 'Portrait of Elena Kuznetsova, Full Stack Developer',
 
   location: 'Italy',
@@ -52,6 +48,15 @@ export const socialLinks = [
   { type: 'linkedin', label: 'LinkedIn', url: null }, // ← вставьте ссылку на профиль LinkedIn
   { type: 'email', label: 'Email', url: `mailto:${email}` },
 ]
+
+// Описание страницы для поисковиков (такое же стоит в index.html)
+export const seo = {
+  description:
+    'Portfolio of Elena Kuznetsova, Full Stack Developer based in Italy: web applications, AI automation and AI agents.',
+}
+
+// Подпись ссылки для пропуска меню (видна при навигации клавиатурой)
+export const skipLink = 'Skip to content'
 
 // Тексты главного экрана
 export const hero = {

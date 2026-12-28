@@ -9,6 +9,7 @@
 
 import { FaArrowsRotate, FaBrain, FaDatabase, FaRobot } from 'react-icons/fa6'
 import {
+  SiClaude,
   SiCss,
   SiDjango,
   SiDocker,
@@ -24,6 +25,7 @@ import {
   SiLinux,
   SiMongodb,
   SiMysql,
+  SiNextdotjs,
   SiNginx,
   SiNodedotjs,
   SiNpm,
@@ -82,4 +84,18 @@ export const techIcons = {
   'Linux (WSL2)': SiLinux,
   Nginx: SiNginx,
   'Kotlin (Android)': SiKotlin,
+  RAG: FaBrain,
+  Claude: SiClaude,
+  'Next.js': SiNextdotjs,
+  'Next.js 16': SiNextdotjs,
+  'React 19': SiReact,
+  'Python 3.12': SiPython,
+  'Pydantic v2': SiPydantic,
+  'SQLAlchemy 2 (async)': SiSqlalchemy,
+  'PostgreSQL 17 + pgvector': SiPostgresql,
+  'Redis 8': SiRedis,
+  'Docker / Docker Compose': SiDocker,
+  'Claude API (Anthropic)': SiClaude,
+  'Google Cloud Run': SiGooglecloud,
+  Kotlin: SiKotlin,
 }

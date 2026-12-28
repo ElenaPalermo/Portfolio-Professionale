@@ -1,0 +1,90 @@
+{
+  "source": "Public GitHub repositories of ElenaPalermo and their README files (read on 2026-12-27).",
+  "repositories": [
+    {
+      "id": "casa-sole-palermo",
+      "name": "Casa Sole Palermo — omnichannel FAQ assistant (RAG + LLM)",
+      "description": "Virtual assistant for a fictional B&B in Palermo. It answers guests in Italian and English using only the house guide, shows the sources of each answer and hands the question to the owners when it does not know. Works in web chat, Telegram and WhatsApp (WhatsApp in dry-run).",
+      "problemSolved": "Answering guest questions with verifiable facts and handing over to a human when needed.",
+      "status": "Demonstration portfolio project with an online demo; the B&B, prices and contacts are invented.",
+      "technologies": [
+        "Python 3.12",
+        "FastAPI",
+        "Pydantic v2",
+        "RAG",
+        "fastembed",
+        "NumPy",
+        "Claude",
+        "Telegram Bot API",
+        "WhatsApp Cloud API",
+        "Docker",
+        "Google Cloud Run",
+        "pytest",
+        "GitHub Actions"
+      ],
+      "features": [
+        "Answers with cited sources",
+        "Hand-off to the owners",
+        "Ports and adapters architecture",
+        "Conversation memory",
+        "Resistance to prompt manipulation",
+        "Per-IP and daily limits",
+        "Mock provider for tests"
+      ],
+      "githubUrl": "https://github.com/ElenaPalermo/casa-sole-palermo",
+      "liveUrl": "https://casa-sole-palermo-xtwois7nta-ew.a.run.app"
+    },
+    {
+      "id": "process-progress-showcase",
+      "name": "Process Progress — case study",
+      "description": "Corporate web platform of a software house specialised in business process automation, AI agents, local language models and RAG knowledge bases: public site with a request form plus the production infrastructure.",
+      "contribution": "Elena led the project from requirements to the production distribution package: architecture, documentation, the FastAPI request module, the frontend design system, production Docker Compose, backups and monitoring. Development used an AI-assisted workflow (Claude Code) under her direction. AI consultant and agent demos are planned, not yet built.",
+      "status": "First version (MVP) completed, under technical verification in a closed environment with fictitious data. Source code is private; the repository is a high-level description.",
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "pgvector",
+        "Redis",
+        "Docker",
+        "Nginx",
+        "WireGuard"
+      ],
+      "githubUrl": "https://github.com/ElenaPalermo/process-progress-showcase",
+      "liveUrl": null
+    },
+    {
+      "id": "onedoc",
+      "name": "OneDoc",
+      "description": "Android app for opening PDF, DOCX, DOC, XLSX, XLS, CSV, TXT and XML documents entirely offline, with no registration and no ads.",
+      "status": "Version 1.0.0, published on Google Play after internal and closed testing",
+      "technologies": [
+        "Kotlin",
+        "Android",
+        "Jetpack Compose"
+      ],
+      "githubUrl": "https://github.com/ElenaPalermo/OneDoc",
+      "liveUrl": null
+    },
+    {
+      "id": "claude-code-books",
+      "name": "Book shelf (learning blog)",
+      "description": "Small server-rendered book blog: book list, reviews and ratings, adding and editing entries after Google sign-in. Interface in Russian.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Jinja2",
+        "SQLite",
+        "Google OAuth",
+        "CSS"
+      ],
+      "githubUrl": "https://github.com/ElenaPalermo/claude-code-books",
+      "liveUrl": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // ============================================================
 //  РАЗДЕЛ ABOUT ME
-//  Текст составлен по CV (public/cv/resume.pdf).
+//  Текст составлен по CV (public/cv/resume-it.pdf, «Profilo professionale»).
 //  Каждый элемент массива paragraphs — отдельный абзац.
 // ============================================================
 
@@ -10,9 +10,8 @@ export const about = {
   title: 'About Me',
 
   paragraphs: [
-    `I'm a ${profile.role} based in ${profile.location}, with a technical focus on AI assistants, intelligent agents, LLM integration and Retrieval-Augmented Generation (RAG).`,
-    'I have worked as a web developer part-time at EGT Informatica since November 2024, and before that as a freelancer for AC Alliance (March 2021 – December 2023), where I developed and maintained the corporate website.',
-    'My skills include Python backend development, API integration, process automation and full stack web technologies. I focus on building maintainable AI-powered applications and automation solutions for business workflows.',
+    'Software developer with professional experience in web development and skills focused on building AI assistants, intelligent agents, Large Language Model (LLM) integration and Retrieval-Augmented Generation (RAG) architectures.',
+    'Skills in Python backend development, API integration, process automation and full stack web development. I combine professional web experience with specialised training in Python and JavaScript, with the goal of building AI applications and automation solutions that support business processes.',
   ],
 
   // Короткие факты в карточке рядом с текстом
@@ -20,6 +19,8 @@ export const about = {
     { label: 'Location', value: profile.location },
     { label: 'Work format', value: profile.workFormat },
     { label: 'Focus', value: 'AI Agents, LLM Integration & Full Stack' },
-    { label: 'Experience', value: 'Web Developer, 2021–2023 and 2024–present' },
+    { label: 'Experience', value: 'Web Developer, 2020–2023 and 2024–2026' },
+    { label: 'Languages', value: 'Russian (native), Italian (fluent), English (confident)' },
+    { label: 'Start date', value: 'Available immediately' },
   ],
 }

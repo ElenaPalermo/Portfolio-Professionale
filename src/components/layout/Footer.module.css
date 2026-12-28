@@ -1,6 +1,7 @@
 .footer {
   border-top: 1px solid var(--color-border);
-  padding-block: var(--space-8);
+  /* снизу оставлено место, чтобы кнопка ассистента не закрывала ссылки */
+  padding-block: var(--space-8) 6rem;
 }
 
 .container {

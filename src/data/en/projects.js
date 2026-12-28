@@ -9,13 +9,9 @@
 //    image: null      → вместо скриншота аккуратная заглушка
 //    visible: false   → проект скрыт целиком
 //
-//  КАК ДОБАВИТЬ СКРИНШОТ:
-//    1) положите файл в src/assets/images/projects/ (лучше .webp или .jpg,
-//       1280×800, без личных данных на экране);
-//    2) импортируйте его вверху файла:
-//         import mevnScreenshot from '../../assets/images/projects/mevn-news.webp'
-//    3) укажите в проекте: image: mevnScreenshot
-//       и опишите, что на картинке: imageAlt: 'Home page of MEVN News Platform...'
+//  КАК ДОБАВИТЬ СКРИНШОТ: положите файл в src/assets/images/projects/
+//  (.webp или .jpg, 1280×800, без личных данных), импортируйте его в
+//  data/images.js и опишите здесь, что на картинке, в поле imageAlt.
 //
 //  Названия в tech должны совпадать с ключами в
 //  src/components/ui/techIcons.js — тогда подставится иконка.
@@ -27,12 +23,192 @@ export const projectsSection = {
   title: 'Featured Projects',
   labels: {
     features: 'Key features',
+    details: 'Project details',
+    status: 'Project status',
+    period: 'Development period',
+    telegram: 'Telegram bot',
+    store: 'Google Play',
     liveDemo: 'Live Demo',
     github: 'GitHub Repository',
   },
 }
 
+// Первые три проекта — дословно по CV. Ниже — проекты, которых в CV нет: они скрыты
+// (visible: false); чтобы вернуть карточку, поставьте true.
 export const projects = [
+  {
+    id: 'process-progress',
+    title: 'Process Progress: corporate web platform for an automation and AI software house',
+    status: 'MVP completed, under technical verification in a closed environment with fictitious data',
+    period: 'November 2026 – ongoing',
+    note: 'Private repository; architecture and code excerpts available on request during an interview.',
+    description: 'Web platform for a software house specialising in process automation, AI agents and on-premise LLM solutions, aimed at companies that are potential clients. It presents complex services clearly and collects contact requests securely. The architecture is split into isolated zones: the frontend communicates only through the API, while database and cache stay on an internal network that is not exposed.',
+    sections: [
+      {
+        title: 'Artificial intelligence',
+        text: 'Infrastructure ready for the planned developments (AI consultant, agent demos and RAG knowledge base), with PostgreSQL + pgvector already in the stack. These features are not part of the MVP. AI-assisted development (Claude Code) under my direction, from requirements to the review of every stage.',
+        items: [],
+      },
+      {
+        title: 'Backend, API, data and automation',
+        text: 'Versioned REST API in FastAPI with server-side validation, anti-spam protection and multi-level rate limiting. Notification queue with a separate SMTP sending service, versioned migrations with Alembic and data retention with configurable expiry. Backups, monitoring and TLS certificate renewal are automated.',
+        items: [],
+      },
+      {
+        title: 'Features and results',
+        text: null,
+        items: [
+          'multi-page site with five service areas, light/dark theme and WCAG 2.2 AA compliant design;',
+          'automatic blocking of the production build when unapproved texts are present;',
+          'encrypted daily backups with automatic restore verification;',
+          'containers without root privileges, reproducible builds and access logs without IP addresses.',
+        ],
+      },
+    ],
+    tech: [
+      'TypeScript',
+      'Next.js 16',
+      'React 19',
+      'Tailwind CSS 4',
+      'Python 3.12',
+      'FastAPI',
+      'Pydantic v2',
+      'SQLAlchemy 2 (async)',
+      'Alembic',
+      'PostgreSQL 17 + pgvector',
+      'Redis 8',
+      'Docker / Docker Compose',
+      'Nginx',
+      'WireGuard',
+      'Let’s Encrypt',
+      'GnuPG',
+      'pytest',
+      'Ruff',
+      'ESLint',
+    ],
+    features: [],
+    image: null,
+    imageAlt: '',
+    githubUrl: 'https://github.com/ElenaPalermo/process-progress-showcase',
+    liveUrl: null,
+    telegramUrl: null,
+    storeUrl: null,
+    visible: true,
+  },
+  {
+    id: 'casa-sole-palermo',
+    title: 'Casa Sole Palermo: omnichannel FAQ assistant (RAG + LLM) for a B&B',
+    status: 'Completed and online (demonstration project for a fictional B&B)',
+    period: 'December 2026',
+    note: null,
+    description: 'Virtual assistant that answers guests’ recurring questions in Italian and English and lightens the owners’ workload, passing unanswered questions to them. The hexagonal architecture (Ports & Adapters) uses a single core for the website chat, Telegram and WhatsApp, so a new channel can be added without changing the central logic.',
+    sections: [
+      {
+        title: 'AI assistant, LLM and RAG pipeline',
+        text: 'Answers generated with Claude Haiku using only the house guide, with sources always shown.',
+        items: [
+          'multilingual embeddings run locally and cosine similarity search, with a threshold calibrated on test questions;',
+          'conversation memory for follow-up questions;',
+          'hand-off to the owners when the guide does not contain the answer;',
+          'automatic fallback to a Mock provider if the API is unavailable.',
+        ],
+      },
+      {
+        title: 'Backend, API, data and automation',
+        text: 'REST API in FastAPI and authenticated webhooks for Telegram and WhatsApp (Meta Cloud API, in dry-run mode). The owners receive notifications on Telegram and can reply to the guest directly from there. CI/CD pipeline with GitHub Actions: lint, test, Docker build and automatic deploy to Google Cloud Run, without stored keys (OIDC).',
+        items: [],
+      },
+      {
+        title: 'Measurable results',
+        text: null,
+        items: [
+          'correct section within the top 3 in 100% of 39 test questions, first place in 37 cases out of 39;',
+          '286 automated tests with about 97% coverage;',
+          'cost of about $0.0004 per answer, with per-IP request limits and a daily cap on LLM calls.',
+        ],
+      },
+    ],
+    tech: [
+      'Python 3.12',
+      'FastAPI',
+      'Pydantic v2',
+      'Claude API (Anthropic)',
+      'RAG',
+      'fastembed (multilingual MiniLM, ONNX)',
+      'NumPy',
+      'Telegram Bot API',
+      'WhatsApp Cloud API',
+      'HTML/CSS/JavaScript',
+      'Docker / Docker Compose',
+      'Google Cloud Run',
+      'Secret Manager',
+      'GitHub Actions',
+      'pytest',
+      'Ruff',
+    ],
+    features: [],
+    image: null,
+    imageAlt: '',
+    githubUrl: 'https://github.com/ElenaPalermo/casa-sole-palermo',
+    liveUrl: 'https://casa-sole-palermo-xtwois7nta-ew.a.run.app',
+    telegramUrl: 'https://t.me/CasaSolePalermoBot',
+    storeUrl: null,
+    visible: true,
+  },
+  {
+    id: 'onedoc',
+    title: 'OneDoc: offline document viewer for Android',
+    status: 'Version 1.0.0, published on Google Play after internal and closed testing',
+    period: null,
+    note: null,
+    description: 'Android app for opening PDF, DOCX, DOC, XLSX, XLS, CSV, TXT and XML documents entirely offline, with no registration and no ads.',
+    sections: [
+      {
+        title: 'Application, goals and features',
+        text: null,
+        items: [
+          'library with automatic scanning of the chosen folders, search, filters and sorting;',
+          'search in text and cells, bookmarks and automatic resume from the reading position;',
+          'support for password-protected PDFs, light/dark/sepia themes, interface in Italian, English and Russian;',
+          'PDF and Excel files of 50–100 MB open in 2–3 seconds; in a sheet with 1 million rows the first ones appear in about 0.2 s.',
+        ],
+      },
+      {
+        title: 'Architecture, interface, data and API integration',
+        text: 'MVVM + Clean Architecture with manual dependency injection.',
+        items: [
+          'Interface: Jetpack Compose and Material 3, with an adaptive layout for large screens and landscape orientation.',
+          'Format reading: custom streaming parsers for DOCX, XLSX and CSV, Pdfium for PDF and Apache POI for DOC and XLS. Rows of large sheets are read from an indexed temporary file to limit memory use.',
+          'Data: Room for library, history and bookmarks; DataStore for settings.',
+          'Integration: Android platform APIs (“Open with” / “Share” intents, Storage Access Framework, FileProvider, LocaleManager). No network APIs: the app does not request the INTERNET permission and documents stay on the device.',
+        ],
+      },
+    ],
+    tech: [
+      'Kotlin',
+      'Android (minSdk 26, targetSdk 37)',
+      'Jetpack Compose',
+      'Material 3',
+      'Coroutines and Flow',
+      'Room',
+      'DataStore',
+      'Navigation Compose',
+      'Storage Access Framework',
+      'Pdfium',
+      'Apache POI',
+      'Gradle',
+      'R8',
+      'Baseline Profile',
+    ],
+    features: [],
+    image: null,
+    imageAlt: '',
+    githubUrl: 'https://github.com/ElenaPalermo/OneDoc',
+    liveUrl: null,
+    telegramUrl: null,
+    storeUrl: 'https://play.google.com/store/apps/details?id=io.doccraftstudio.onedoc',
+    visible: true,
+  },
   {
     id: 'mevn-news',
     title: 'MEVN News Platform',
@@ -44,7 +220,7 @@ export const projects = [
     imageAlt: '',
     githubUrl: null, // ← 'https://github.com/ElenaPalermo/...'
     liveUrl: null,
-    visible: true,
+    visible: false,
   },
   {
     id: 'react-app',
@@ -57,7 +233,7 @@ export const projects = [
     imageAlt: '',
     githubUrl: null,
     liveUrl: null,
-    visible: true,
+    visible: false,
   },
   {
     id: 'django-app',
@@ -69,7 +245,7 @@ export const projects = [
     imageAlt: '',
     githubUrl: null,
     liveUrl: null,
-    visible: true,
+    visible: false,
   },
   {
     id: 'telegram-bot',
@@ -82,20 +258,6 @@ export const projects = [
     imageAlt: '',
     githubUrl: null,
     liveUrl: null, // ← для бота сюда можно указать ссылку https://t.me/имя_бота
-    visible: true,
-  },
-  {
-    // Скрыт, пока приложение не будет добавлено в портфолио.
-    // Чтобы показать: заполните поля и поставьте visible: true.
-    id: 'android-app',
-    title: 'Android Application',
-    description: null,
-    tech: [],
-    features: [],
-    image: null,
-    imageAlt: '',
-    githubUrl: null,
-    liveUrl: null,
     visible: false,
   },
 ]

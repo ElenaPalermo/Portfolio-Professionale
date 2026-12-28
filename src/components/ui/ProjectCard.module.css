@@ -1,7 +1,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  height: 100%; /* карточки в одном ряду одинаковой высоты */
+  overflow-wrap: anywhere;
   overflow: hidden; /* картинка не вылезает за скруглённые углы */
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -105,4 +105,36 @@
   gap: var(--space-3);
   margin-top: auto; /* прижимаем кнопки к низу карточки */
   padding-top: var(--space-2);
+}
+
+/* ---------- Статус, период и подробности ---------- */
+
+.meta,
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.meta dt,
+.meta dd {
+  display: inline;
+  margin: 0;
+}
+
+.meta dt {
+  font-weight: var(--font-weight-medium);
+}
+
+.details summary {
+  min-height: 44px; /* удобно нажимать пальцем */
+  padding-block: var(--space-2);
+  cursor: pointer;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent-violet);
+}
+
+.details > div {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }

@@ -1,4 +1,5 @@
-import { FaArrowUpRightFromSquare, FaCode, FaGithub } from 'react-icons/fa6'
+import { FaArrowUpRightFromSquare, FaCode, FaGithub, FaGooglePlay, FaTelegram } from 'react-icons/fa6'
+import { projectImages } from '../../data/images.js'
 import Button from './Button.jsx'
 import TechBadge from './TechBadge.jsx'
 import { techIcons } from './techIcons.js'
@@ -15,14 +16,16 @@ import styles from './ProjectCard.module.css'
  *
  * Props:
  *   project — объект проекта из data/<язык>/projects.js
- *   labels  — подписи (features, liveDemo, github) из data/<язык>/projects.js
+ *   labels  — подписи (features, details, кнопки и т. д.) из data/<язык>/projects.js
  */
 function ProjectCard({ project, labels }) {
   // Деструктуризация объекта: достаём нужные поля в отдельные переменные
-  const { id, title, description, tech, features, image, imageAlt, githubUrl, liveUrl } = project
+  const { id, title, description, tech, features, imageAlt, githubUrl, liveUrl } = project
+  const { status, period, note, sections = [], telegramUrl, storeUrl } = project
+  const image = projectImages[id] ?? project.image
 
   const hasFeatures = features.length > 0
-  const hasLinks = Boolean(githubUrl || liveUrl)
+  const hasLinks = Boolean(githubUrl || liveUrl || telegramUrl || storeUrl)
 
   // id заголовка — чтобы связать с ним список функций для скринридера
   const titleId = `project-${id}-title`
@@ -51,6 +54,23 @@ function ProjectCard({ project, labels }) {
           {title}
         </h3>
 
+        {(status || period) && (
+          <dl className={styles.meta}>
+            {status && (
+              <div>
+                <dt>{labels.status}: </dt>
+                <dd>{status}</dd>
+              </div>
+            )}
+            {period && (
+              <div>
+                <dt>{labels.period}: </dt>
+                <dd>{period}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+
         {description && <p className={styles.description}>{description}</p>}
 
         {tech.length > 0 && (
@@ -74,11 +94,43 @@ function ProjectCard({ project, labels }) {
           </div>
         )}
 
+        {/* <details> — раскрывающийся блок самого браузера, без useState */}
+        {sections.length > 0 && (
+          <details className={styles.details}>
+            <summary>{labels.details}</summary>
+            {sections.map((section) => (
+              <div key={section.title}>
+                <h4 className={styles.featuresTitle}>{section.title}</h4>
+                {section.text && <p>{section.text}</p>}
+                {section.items.length > 0 && (
+                  <ul className={styles.featuresList}>
+                    {section.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </details>
+        )}
+
+        {note && <p className={styles.note}>{note}</p>}
+
         {hasLinks && (
           <div className={styles.actions}>
             {liveUrl && (
               <Button href={liveUrl} icon={FaArrowUpRightFromSquare}>
                 {labels.liveDemo}
+              </Button>
+            )}
+            {storeUrl && (
+              <Button href={storeUrl} icon={FaGooglePlay}>
+                {labels.store}
+              </Button>
+            )}
+            {telegramUrl && (
+              <Button href={telegramUrl} variant="outline" icon={FaTelegram}>
+                {labels.telegram}
               </Button>
             )}
             {githubUrl && (

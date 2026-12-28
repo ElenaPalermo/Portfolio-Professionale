@@ -23,6 +23,7 @@ function LanguageProvider({ children }) {
     // lang нужен скринридерам и переводчикам браузера
     document.documentElement.lang = language
     document.title = `${content.profile.name} — ${content.profile.role}`
+    document.querySelector('meta[name="description"]')?.setAttribute('content', content.seo.description)
     try {
       localStorage.setItem(STORAGE_KEY, language)
     } catch {
