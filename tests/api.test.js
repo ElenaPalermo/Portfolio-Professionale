@@ -1,5 +1,6 @@
 // Интеграционные тесты /api/chat с тестовым провайдером (без сети и расходов)
 import assert from 'node:assert/strict'
+import { CV_PUBLISHED, profile } from '../src/data/en/profile.js'
 import { test } from 'node:test'
 import { createChatHandler } from '../server/chatHandler.js'
 import { createMockProvider } from '../server/llm/mock.js'
@@ -41,7 +42,8 @@ test('ответ приходит потоком, маркер действий 
   const { actions } = list.find((event) => event.type === 'actions')
   assert.deepEqual(
     actions.map((action) => action.url),
-    ['#projects', '/cv/resume.pdf', 'https://github.com/ElenaPalermo/OneDoc'],
+    // кнопка CV есть, только когда CV опубликовано (profile.cvUrl)
+    ['#projects', profile.cvUrl, 'https://github.com/ElenaPalermo/OneDoc'].filter(Boolean),
   )
   assert.equal(list.at(-1).type, 'done')
 })
@@ -50,7 +52,8 @@ test('итальянская версия получает итальянско�
   const provider = createMockProvider({ reply: 'Ecco <<actions: download_cv>>' })
   const { handle } = setup({ provider })
   const list = await events(await handle(post(ask('CV?', { lang: 'it' }))))
-  assert.equal(list.find((event) => event.type === 'actions').actions[0].url, '/cv/resume-it.pdf')
+  const url = list.find((event) => event.type === 'actions')?.actions[0]?.url
+  assert.equal(url, CV_PUBLISHED ? '/cv/resume-it.pdf' : undefined)
 })
 
 test('модель получает базу знаний, историю и ограничение длины', async () => {

@@ -12,6 +12,9 @@ import { profilePhoto } from '../images.js'
 
 const email = 'elenapalermo2608@gmail.com'
 
+// false скрывает кнопки CV на обоих языках (сами PDF тогда тоже не публикуйте).
+export const CV_PUBLISHED = true
+
 export const profile = {
   name: 'Elena Kuznetsova',
   // Имя и фамилия отдельно — для крупного заголовка на главном экране
@@ -32,7 +35,7 @@ export const profile = {
   // Путь к CV. Когда положите файл в public/cv/resume.pdf,
   // замените null на '/cv/resume.pdf'. Потом PDF можно заменять
   // новым файлом с тем же именем — без изменений в коде.
-  cvUrl: '/cv/resume.pdf',
+  cvUrl: CV_PUBLISHED ? '/cv/resume.pdf' : null,
   // Имя файла, под которым CV скачается у посетителя
   cvFileName: 'Elena_Kuznetsova_CV.pdf',
 

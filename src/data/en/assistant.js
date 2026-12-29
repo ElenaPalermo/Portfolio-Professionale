@@ -38,7 +38,7 @@ export const assistant = {
   footer: 'AI-powered · Built by Elena Kuznetsova',
   errors: {
     unavailable:
-      "The AI assistant is temporarily unavailable. You can still explore Elena's portfolio, download her CV, or contact her directly.",
+      "The AI assistant is temporarily unavailable. You can still explore Elena's portfolio or contact her directly.",
     rate_limited: 'You have reached the message limit for now. Please try again later.',
     busy: 'The assistant is busy. Please try again in a moment.',
     too_long: 'Your message is too long. Please shorten it.',

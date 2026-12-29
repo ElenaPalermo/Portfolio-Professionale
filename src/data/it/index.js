@@ -13,7 +13,7 @@ export const profile = {
   ...en.profile,
   location: 'Italia',
   // Итальянская версия сайта отдаёт итальянское CV
-  cvUrl: '/cv/resume-it.pdf',
+  cvUrl: en.CV_PUBLISHED ? '/cv/resume-it.pdf' : null,
   cvFileName: 'Elena_Kuznetsova_CV_IT.pdf',
   workFormat: 'Remoto / Ibrido',
   photoAlt: 'Ritratto di Elena Kuznetsova',
@@ -393,7 +393,7 @@ export const assistant = {
   footer: 'Basato sull’IA · Realizzato da Elena Kuznetsova',
   errors: {
     unavailable:
-      'L’assistente IA è temporaneamente non disponibile. Puoi comunque esplorare il portfolio di Elena, scaricare il suo CV o contattarla direttamente.',
+      'L’assistente IA è temporaneamente non disponibile. Puoi comunque esplorare il portfolio di Elena o contattarla direttamente.',
     rate_limited: 'Hai raggiunto il limite di messaggi. Riprova più tardi.',
     busy: 'L’assistente è occupato. Riprova tra un momento.',
     too_long: 'Il messaggio è troppo lungo. Accorcialo.',

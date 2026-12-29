@@ -33,3 +33,7 @@ dist-ssr
 
 CLAUDE.md
 NEXT_STEPS.md
+
+.vercel
+.env*
+!.env.example

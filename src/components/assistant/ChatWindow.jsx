@@ -199,9 +199,11 @@ function ChatWindow({ isOpen, onMinimize, onClose }) {
           <div className={styles.unavailable}>
             <p>{texts.errors.unavailable}</p>
             <div className={styles.chips}>
-              <a className={styles.chip} href={content.profile.cvUrl} download>
-                {texts.actions.download_cv}
-              </a>
+              {content.profile.cvUrl && (
+                <a className={styles.chip} href={content.profile.cvUrl} download>
+                  {texts.actions.download_cv}
+                </a>
+              )}
               <a className={styles.chip} href="#contact" onClick={handleNavigate}>
                 {texts.actions.contact}
               </a>

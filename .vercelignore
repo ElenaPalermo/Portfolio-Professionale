@@ -1,0 +1,6 @@
+# локальные файлы
+dist
+.env*
+CLAUDE.md
+NEXT_STEPS.md
+.idea

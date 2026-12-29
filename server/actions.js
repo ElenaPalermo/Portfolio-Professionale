@@ -2,9 +2,10 @@
 // сам адрес всегда берётся отсюда.
 import repositories from '../knowledge-base/repositories.json' with { type: 'json' }
 import { experience, profile, projects, socialLinks } from '../src/data/en/index.js'
+import * as italian from '../src/data/it/index.js'
 
 export function buildActions(lang) {
-  const cv = lang === 'it' ? '/cv/resume-it.pdf' : profile.cvUrl
+  const cv = lang === 'it' ? italian.profile.cvUrl : profile.cvUrl
   const github = socialLinks.find((link) => link.type === 'github')?.url
 
   const actions = {
