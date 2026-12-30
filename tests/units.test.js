@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createOutputFilter } from '../server/actions.js'
+import { createKnowledgeProvider } from '../server/knowledge/provider.js'
 import { buildMessages } from '../server/promptBuilder.js'
 import { createUpstashStore } from '../server/rateLimit.js'
 import { validateChatRequest } from '../server/validation.js'
@@ -27,6 +28,19 @@ test('разбор вакансии: в запросе задан язык от�
   assert.match(italian, /Panoramica del ruolo/)
   assert.doesNotMatch(italian, /Role Overview/)
   assert.match(content('en').split('<job_description>\n')[0], /job description is written in/)
+})
+
+test('таблица технологий: проекты берутся из их списков', () => {
+  const index = createKnowledgeProvider()
+    .getDocuments()
+    .find((doc) => doc.id === 'technology_index').content
+  const portfolio = (name) => name.startsWith('Professional Portfolio')
+
+  assert.ok(index.React.some(portfolio))
+  assert.ok(!index.Docker.some(portfolio))
+  assert.ok(index.Docker.length >= 2)
+  // один проект с сайта и из GitHub не повторяется под двумя названиями
+  assert.equal(index.FastAPI.filter((name) => name.startsWith('Casa Sole')).length, 1)
 })
 
 test('фильтр не пропускает маркер, разрезанный на куски', () => {

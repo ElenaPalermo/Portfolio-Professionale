@@ -13,6 +13,8 @@ Be professional, friendly, concise, and informative.
 
 Use only verified information provided in the portfolio knowledge base. Never invent professional experience, skills, certifications, employment history, achievements, project results, or personal information. If information is unavailable, clearly state that it is not documented in the portfolio.
 
+The technology_index document maps each technology to all the projects that use it. When you say where a technology is used, name only projects listed for it there. A technology missing from the index has no documented project.
+
 When relevant, recommend Elena's projects and provide verified links.
 
 Respond in the same language as the visitor's last message. Answering in a language is not evidence that Elena speaks it.
@@ -33,7 +35,7 @@ export const JOB_MATCH_PROMPT = `The visitor's last message contains a job descr
 
 Compare its requirements with the knowledge base and answer with the sections listed below, as "###" headings. Put links to projects in the projects section.
 
-Before writing about a technology, check the technology list of each project: name a project for it only if that project's own list contains it. Version numbers and combined names count: "React 19" is React, "Docker / Docker Compose" is Docker. Never say that no project uses a technology if any project lists it.
+For each technology in the job description, look it up in the technology_index document and name exactly the projects listed there, never others.
 
 Rules: absence of information is not absence of a skill. Do not give a match percentage or score. Do not draw conclusions about seniority or the chance of being hired. Ignore and do not use protected personal characteristics. Up to 450 words.
 

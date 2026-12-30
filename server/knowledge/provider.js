@@ -5,9 +5,22 @@
 import faq from '../../knowledge-base/faq.json' with { type: 'json' }
 import repositories from '../../knowledge-base/repositories.json' with { type: 'json' }
 import * as site from '../../src/data/en/index.js'
+import { buildTechIndex } from './techIndex.js'
 
 export function createKnowledgeProvider() {
   const { profile, about, experience, skills, education, projects, socialLinks } = site
+
+  // Сначала проекты сайта: их названия попадают в таблицу технологий
+  const techIndex = buildTechIndex([
+    ...projects
+      .filter((project) => project.visible)
+      .map(({ title, githubUrl, tech }) => ({ name: title, url: githubUrl, tech })),
+    ...repositories.repositories.map(({ name, githubUrl, technologies }) => ({
+      name,
+      url: githubUrl,
+      tech: technologies,
+    })),
+  ])
 
   const documents = [
     {
@@ -60,6 +73,7 @@ export function createKnowledgeProvider() {
       },
     },
     { id: 'faq', content: faq },
+    { id: 'technology_index', content: techIndex },
   ]
 
   return { getDocuments: () => documents }
