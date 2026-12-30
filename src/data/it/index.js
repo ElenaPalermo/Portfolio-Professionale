@@ -15,7 +15,7 @@ export const profile = {
   // Итальянская версия сайта отдаёт итальянское CV
   cvUrl: en.CV_PUBLISHED ? '/cv/resume-it.pdf' : null,
   cvFileName: 'Elena_Kuznetsova_CV_IT.pdf',
-  workFormat: 'Remoto / Ibrido',
+  workFormat: 'Remoto',
   photoAlt: 'Ritratto di Elena Kuznetsova',
 }
 
@@ -30,7 +30,7 @@ export const hero = {
   greeting: 'Ciao, sono',
   description:
     'Sviluppo applicazioni web moderne, soluzioni backend e strumenti di automazione con JavaScript, React, Vue.js, Node.js e Python.',
-  availability: `Vivo in ${profile.location} · Disponibile per lavoro da remoto o ibrido`,
+  availability: `Vivo in ${profile.location} · Disponibile per lavoro da remoto`,
   buttons: {
     projects: 'Vedi i miei progetti',
     cv: 'Scarica il CV',
@@ -66,7 +66,7 @@ export const about = {
     { label: 'Modalità di lavoro', value: profile.workFormat },
     { label: 'Specializzazione', value: 'Agenti IA, integrazione LLM e Full Stack' },
     { label: 'Esperienza', value: 'Sviluppatrice web, 2020–2023 e 2024–2026' },
-    { label: 'Lingue', value: 'Russo (madrelingua), italiano (eccellente), inglese (buona padronanza)' },
+    { label: 'Lingue', value: 'Russo (madrelingua), italiano (C1), inglese (B2)' },
     { label: 'Disponibilità', value: 'Immediata' },
   ],
 }
@@ -267,6 +267,31 @@ export const projects = translate(en.projects, {
           'Lettura dei formati: parser proprietari in streaming per DOCX, XLSX e CSV, Pdfium per i PDF e Apache POI per DOC e XLS. Le righe dei fogli grandi sono lette da un file temporaneo indicizzato, per contenere l’uso di memoria.',
           'Dati: Room per libreria, cronologia e segnalibri; DataStore per le impostazioni.',
           'Integrazione: API di piattaforma Android (Intent «Apri con» / «Condividi», Storage Access Framework, FileProvider, LocaleManager). Nessuna API di rete: l’app non richiede il permesso INTERNET e i documenti restano sul dispositivo.',
+        ],
+      },
+    ],
+  },
+  portfolio: {
+    title: 'Portfolio Professionale — Sviluppo Software & Full-Stack',
+    description: 'Sito portfolio di una pagina, in italiano e in inglese, rivolto a recruiter e aziende che vogliono valutare rapidamente esperienza, competenze e progetti. Frontend in React e backend serverless su Vercel. Testi e link sono separati dai componenti e alimentano sia il sito sia l’assistente, che resta così allineato ai contenuti pubblicati.',
+    sections: [
+      {
+        title: 'Assistente AI e integrazione LLM',
+        text: '«Elena AI», basato su Claude API, risponde alle domande dei visitatori a partire da una base di conoscenza verificata, con risposte in streaming. Confronta inoltre una descrizione di lavoro con il portfolio e ne analizza la corrispondenza.',
+        items: [],
+      },
+      {
+        title: 'Backend, API e gestione dati',
+        text: 'Endpoint /api/chat su Vercel Functions, con validazione delle richieste e limiti di utilizzo tramite Upstash Redis. La chiave API resta sul server e, in produzione, l’assistente si disattiva se Redis non è configurato. Il modulo di contatto usa Formspree con validazione lato client.',
+        items: [],
+      },
+      {
+        title: 'Funzionalità',
+        text: null,
+        items: [
+          'sezioni su esperienza, competenze, progetti, formazione e contatti, con un CV per ciascuna lingua;',
+          'tema scuro responsive, navigazione da tastiera e supporto di prefers-reduced-motion;',
+          'test automatici del backend e delle utility, eseguibili senza rete e senza costi API.',
         ],
       },
     ],

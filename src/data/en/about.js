@@ -20,7 +20,7 @@ export const about = {
     { label: 'Work format', value: profile.workFormat },
     { label: 'Focus', value: 'AI Agents, LLM Integration & Full Stack' },
     { label: 'Experience', value: 'Web Developer, 2020–2023 and 2024–2026' },
-    { label: 'Languages', value: 'Russian (native), Italian (fluent), English (confident)' },
+    { label: 'Languages', value: 'Russian (native), Italian (C1), English (B2)' },
     { label: 'Start date', value: 'Available immediately' },
   ],
 }

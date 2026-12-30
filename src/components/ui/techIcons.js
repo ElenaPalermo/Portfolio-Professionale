@@ -38,6 +38,8 @@ import {
   SiTelegram,
   SiTypescript,
   SiVuedotjs,
+  SiVite,
+  SiVercel,
 } from 'react-icons/si'
 import { TbApi, TbBrandVscode, TbSql } from 'react-icons/tb'
 
@@ -89,6 +91,12 @@ export const techIcons = {
   'Next.js': SiNextdotjs,
   'Next.js 16': SiNextdotjs,
   'React 19': SiReact,
+  'JavaScript (ES6+)': SiJavascript,
+  Vite: SiVite,
+  'CSS Modules': SiCss,
+  'Vercel Functions': SiVercel,
+  'Claude API (@anthropic-ai/sdk)': SiClaude,
+  'Upstash Redis': SiRedis,
   'Python 3.12': SiPython,
   'Pydantic v2': SiPydantic,
   'SQLAlchemy 2 (async)': SiSqlalchemy,

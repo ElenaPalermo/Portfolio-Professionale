@@ -28,7 +28,7 @@ export const profile = {
   photoAlt: 'Portrait of Elena Kuznetsova, Full Stack Developer',
 
   location: 'Italy',
-  workFormat: 'Remote / Hybrid',
+  workFormat: 'Remote',
 
   email,
 
