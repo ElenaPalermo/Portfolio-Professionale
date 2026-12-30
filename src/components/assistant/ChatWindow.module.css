@@ -357,6 +357,10 @@
     height: var(--visible-height, 100dvh);
     border: none;
     border-radius: 0;
+    /* Окно закрывает весь экран: фон непрозрачный, чтобы страница не просвечивала */
+    background: rgb(14 17 30);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     transform: translateY(16px);
   }
 

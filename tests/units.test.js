@@ -22,7 +22,10 @@ test('история обрезается и начинается с сообщ�
 
 test('разбор вакансии: в запросе задан язык ответа', () => {
   const content = (lang) => buildMessages([{ role: 'user', content: 'Cerchiamo' }], 'job', lang)[0].content
-  assert.match(content('it').split('<job_description>\n')[0], /in Italian/)
+  const italian = content('it').split('<job_description>\n')[0]
+  assert.match(italian, /in Italian/)
+  assert.match(italian, /Panoramica del ruolo/)
+  assert.doesNotMatch(italian, /Role Overview/)
   assert.match(content('en').split('<job_description>\n')[0], /job description is written in/)
 })
 

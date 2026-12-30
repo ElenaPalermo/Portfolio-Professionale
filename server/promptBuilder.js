@@ -14,6 +14,17 @@ ${knowledge}
 </knowledge_base>`
 }
 
+const JOB_HEADINGS = {
+  en: 'Role Overview; Matching Skills; Relevant Projects; Additional Strengths; Skills Not Confirmed; Overall Assessment; Recommended Next Step',
+  it: 'Panoramica del ruolo; Competenze corrispondenti; Progetti pertinenti; Ulteriori punti di forza; Competenze non confermate; Valutazione complessiva; Prossimo passo consigliato',
+}
+
+// Маленькая модель не всегда переводит заголовки сама, поэтому итальянские даём готовыми
+function jobHeadings(lang) {
+  if (lang === 'it') return `Use exactly these section headings: ${JOB_HEADINGS.it}.`
+  return `Section headings: ${JOB_HEADINGS.en}. If the reply is in Italian, use exactly these instead: ${JOB_HEADINGS.it}. In any other language, translate them.`
+}
+
 // Язык разбора вакансии. Итальянский интерфейс посетитель выбрал сам; английский стоит
 // по умолчанию и ничего не говорит о посетителе, поэтому тогда решает язык вакансии.
 function jobReplyLanguage(lang) {
@@ -31,7 +42,7 @@ export function buildMessages(messages, mode, lang) {
     ...messages.slice(0, -1),
     {
       role: 'user',
-      content: `${JOB_MATCH_PROMPT}\n\n${jobReplyLanguage(lang)}\n\n<job_description>\n${description}\n</job_description>`,
+      content: `${JOB_MATCH_PROMPT}\n\n${jobReplyLanguage(lang)}\n\n${jobHeadings(lang)}\n\n<job_description>\n${description}\n</job_description>`,
     },
   ]
 }
